@@ -1,7 +1,7 @@
 title: "Object Detection — The Complete Guide"
 description: "From IoU to YOLO26 and beyond: how machines find, box and name things — tiny MCU detectors to billion-parameter grounding models, with every YOLO axis taken apart."
 baseurl: "/object-detection"
-url: "https://karam-nus.github.io"
+url: "https://divine-benevolence.github.io"
 
 markdown: kramdown
 highlighter: rouge

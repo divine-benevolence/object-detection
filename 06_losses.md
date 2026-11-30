@@ -16,7 +16,7 @@ The loss turns targets into gradients. A detection loss always has a **classific
 **auxiliary** term. Each term has its own failure mode: imbalance for classification, scale
 sensitivity for boxes, misalignment between the two. This chapter derives the losses that won, shows
 with numbers what each one fixes, and lists the exact combinations used by YOLO and DETR families.
-Implementations are in [`odlab/losses.py`](https://github.com/karam-nus/object-detection/blob/main/code/odlab/losses.py).
+Implementations are in [`odlab/losses.py`](https://github.com/divine-benevolence/object-detection/blob/main/code/odlab/losses.py).
 
 <div class="diagram">
 <div class="diagram-title">Anatomy of a modern dense-detector loss</div>

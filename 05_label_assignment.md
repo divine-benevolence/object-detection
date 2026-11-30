@@ -16,7 +16,7 @@ regress its box), **negative** (learn background), or **ignored**. That labellin
 assignment*. It is invisible at inference, absent from most architecture diagrams, and responsible
 for some of the largest accuracy differences in the field. This chapter derives seven assigners in
 historical order, works each one through with numbers, and maps them to the detectors that use them.
-Each one is implemented in [`odlab/assign.py`](https://github.com/karam-nus/object-detection/blob/main/code/odlab/assign.py).
+Each one is implemented in [`odlab/assign.py`](https://github.com/divine-benevolence/object-detection/blob/main/code/odlab/assign.py).
 
 <div class="diagram">
 <div class="diagram-title">Three axes of assignment</div>
