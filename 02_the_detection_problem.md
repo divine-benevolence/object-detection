@@ -83,9 +83,9 @@ example `person` and `pedestrian` in a hierarchical taxonomy. Ultralytics expose
 | **quantised tokens** | four integers in $[0, 999]$ | 1/1000 of image | Qwen-VL (0–1000), Rex-Omni, Florence-2 | Coordinates relative to the *resized* or the *original* image depending on the model |
 
 The conversions are one line each: see `xyxy_to_cxcywh`, `cxcywh_to_xyxy`, `xyxy_to_xywh` in
-[`odlab/boxes.py`](https://github.com/karam-nus/object-detection/blob/main/code/odlab/boxes.py), and
+[`odlab/boxes.py`](https://github.com/divine-benevolence/object-detection/blob/main/code/odlab/boxes.py), and
 `to_yolo_lines` / `from_yolo_lines` in
-[`odlab/data.py`](https://github.com/karam-nus/object-detection/blob/main/code/odlab/data.py), which
+[`odlab/data.py`](https://github.com/divine-benevolence/object-detection/blob/main/code/odlab/data.py), which
 `test_yolo_txt_roundtrip` checks in both directions.
 
 ### Anchor deltas, derived

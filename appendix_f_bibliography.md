@@ -124,7 +124,7 @@ ones to read first. Every chapter's References table lists what that chapter too
 | ★ | A White Paper on Neural Network Quantization — Nagel et al. | 2021 | arXiv:2106.08295 |
 | | Make RepVGG Greater Again (QA-RepVGG) — Chu et al. | 2022 | arXiv:2212.01593 |
 | | Roofline model — Williams, Waterman, Patterson | 2009 | doi:10.1145/1498765.1498785 |
-| ★ | Quantization — The Complete Guide (companion book) | — | karam-nus.github.io/quantization |
+| ★ | Quantization — The Complete Guide (companion book) | — | divine-benevolence.github.io/quantization |
 
 ---
 

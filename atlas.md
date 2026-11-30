@@ -9,7 +9,7 @@ title: "Detection Atlas"
 > *"One table, every detector, every number with its source."*
 
 The Atlas plots and tabulates every detector discussed in this book from a single data file,
-[`assets/data/detectors.json`](https://github.com/karam-nus/object-detection/blob/main/assets/data/detectors.json).
+[`assets/data/detectors.json`](https://github.com/divine-benevolence/object-detection/blob/main/assets/data/detectors.json).
 Filter by tier (MCU, tiny, edge, real-time, large, open-vocabulary, MLLM, classic), by licence and by
 NMS requirement; search by name, family or organisation; drag the latency slider; click a column to sort.
 
