@@ -17,7 +17,7 @@ recipe and a quantisation-aware training (QAT) recipe for YOLO-style models (inc
 built-in QAT), measures PTQ on real YOLO26n and YOLO11n exports, and covers pruning and the other
 compression options. The fundamentals of quantisation (number formats, scales, calibration methods) are
 covered in depth in the companion book,
-[Quantization — The Complete Guide](https://karam-nus.github.io/quantization/), whose detection chapter
+[Quantization — The Complete Guide](https://divine-benevolence.github.io/quantization/), whose detection chapter
 complements this one.
 
 <div class="diagram">
@@ -214,7 +214,7 @@ Pruning there shrinks the model file without touching where the time goes.</deta
 
 | Source | Authors / Org, Year | Link | What this chapter takes from it |
 |--------|--------------------|------|--------------------------------|
-| Quantization — The Complete Guide (companion book) | karam-nus | karam-nus.github.io/quantization | Fundamentals; detection chapter |
+| Quantization — The Complete Guide (companion book) | divine-benevolence | divine-benevolence.github.io/quantization | Fundamentals; detection chapter |
 | Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference | Jacob et al., 2018 | arXiv:1712.05877 | INT8 scheme, QAT |
 | A White Paper on Neural Network Quantization | Nagel et al., 2021 | arXiv:2106.08295 | PTQ/QAT practice |
 | Integer Quantization for Deep Learning Inference | Wu et al., 2020 | arXiv:2004.09602 | Calibration methods |

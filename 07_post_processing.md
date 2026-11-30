@@ -16,7 +16,7 @@ candidates to fire (Chapter 5). Post-processing reduces them to one. The classic
 much, repeat. This chapter covers the full decode → threshold → NMS pipeline. It covers the five NMS
 variants worth knowing and Weighted Boxes Fusion for ensembles. It shows what NMS costs on real
 hardware, and how one-to-one heads make the step disappear. Implementations are in
-[`odlab/nms.py`](https://github.com/karam-nus/object-detection/blob/main/code/odlab/nms.py), tested
+[`odlab/nms.py`](https://github.com/divine-benevolence/object-detection/blob/main/code/odlab/nms.py), tested
 against `torchvision.ops.nms`.
 
 <div class="diagram">

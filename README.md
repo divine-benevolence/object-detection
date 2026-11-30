@@ -171,11 +171,11 @@ python -m odlab.train --epochs 30        # TinyYOLO on synthetic shapes, CPU, ~1
 python -m odlab.train --epochs 30 --reg-max 1 --end2end   # YOLO26-style: no DFL, no NMS
 ```
 
-See [code/README.md](https://github.com/karam-nus/object-detection/blob/main/code/README.md) for the module ↔ chapter map.
+See [code/README.md](https://github.com/divine-benevolence/object-detection/blob/main/code/README.md) for the module ↔ chapter map.
 The measurement scripts (model anatomy, evaluator comparison, bootstrap intervals, ONNX export, CPU
 pipeline timings, INT8 post-training quantisation, auto-label quality) are in
-[tools/measurements](https://github.com/karam-nus/object-detection/blob/main/tools/measurements/README.md).
+[tools/measurements](https://github.com/divine-benevolence/object-detection/blob/main/tools/measurements/README.md).
 
 ---
 
-*Part of a knowledge base published at [karam-nus.github.io](https://karam-nus.github.io). Companion repos: [vision](https://karam-nus.github.io/vision), [quantization](https://karam-nus.github.io/quantization), [metrics](https://karam-nus.github.io/metrics), [inference](https://karam-nus.github.io/inference), [model-optimization](https://karam-nus.github.io/model-optimization), [training](https://karam-nus.github.io/training).*
+*Part of a knowledge base published at [divine-benevolence.github.io](https://divine-benevolence.github.io). Companion repos: [vision](https://divine-benevolence.github.io/vision), [quantization](https://divine-benevolence.github.io/quantization), [metrics](https://divine-benevolence.github.io/metrics), [inference](https://divine-benevolence.github.io/inference), [model-optimization](https://divine-benevolence.github.io/model-optimization), [training](https://divine-benevolence.github.io/training).*
