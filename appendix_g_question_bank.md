@@ -1,5 +1,6 @@
 ---
 title: "Appendix G — Question Bank"
+description: "120 self-test and interview questions with answers, keyed to chapters."
 ---
 
 [← Back to Table of Contents](./README.md)

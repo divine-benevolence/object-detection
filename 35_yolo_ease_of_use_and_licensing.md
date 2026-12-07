@@ -1,5 +1,6 @@
 ---
 title: "Chapter 35 — YOLO Axis 9: Ease of Use, Ecosystem & Licensing"
+description: "APIs, CLIs, integrations, AGPL vs GPL vs Apache, and what licensing actually means for your product."
 ---
 
 [← Back to Table of Contents](./README.md)

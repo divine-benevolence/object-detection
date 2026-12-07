@@ -1,0 +1,45 @@
+---
+layout: null
+permalink: /llms.txt
+---
+# {{ site.title }}
+
+> {{ site.description }}
+
+Edition: {{ site.edition }}. Every page is static HTML at {{ site.url }}{{ site.baseurl }}/ and its Markdown source is in the repository.
+
+## The seven paradigms
+
+Every detector in this guide belongs to one of seven paradigms. Each paradigm is a different answer to six design decisions: where candidates come from, how training targets are assigned, how a box is encoded, how duplicates are removed, what features are used, and what vocabulary can be named.
+{% for p in site.data.paradigms %}
+- P{{ p.slot }} {{ p.name }} (`{{ p.id }}`): {{ p.tag }} Examples: {{ p.models }}.{% endfor %}
+
+The practical consequences: paradigms 1–3 need NMS, which can delete real objects in crowds and costs time that grows with the number of boxes. Paradigms 4 and 5 are trained one-to-one and need no NMS; open-vocabulary detectors (6) inherit the head they are built on (Grounding DINO has no NMS, YOLO-World uses it). Paradigms 1–5 can name only their training classes; 6 and 7 take text. Paradigm 7 writes about 20 tokens per box, so its latency grows with the number of objects. The comparison is at {{ site.url }}{{ site.baseurl }}/00_grand_overview.html
+
+## A procedure for choosing a detector
+
+1. Name the constraint: target hardware, licence, labels available, object properties (size, rotation, crowding, open-ended classes) and the deployment metric (recall at a threshold, false alarms per hour, latency budget). The decision tables are in {{ site.url }}{{ site.baseurl }}/51_decision_guide.html
+2. Filter by licence first. AGPL-3.0 rules out Ultralytics models (YOLO26, YOLO11, YOLOE) for closed products without an enterprise licence; permissive alternatives are RF-DETR N–L, D-FINE, DEIM/DEIMv2, RT-DETR, LW-DETR, YOLOX, RTMDet and PP-YOLOE ({{ site.url }}{{ site.baseurl }}/35_yolo_ease_of_use_and_licensing.html).
+3. Let the hardware choose the family. Microcontrollers: FOMO-style or Yolo-Fastest-class models sized by peak SRAM ({{ site.url }}{{ site.baseurl }}/15_tiny_detectors.html). NPUs, phones and CPUs: YOLO26n/s (no DFL, NMS-free, exports cleanly). Jetson and server GPUs: YOLO26 m–x or a real-time DETR (RF-DETR, D-FINE, DEIMv2) ({{ site.url }}{{ site.baseurl }}/44_hardware_and_runtimes.html).
+4. Choose by labels. No labels: an open-vocabulary model (YOLOE, Grounding DINO, SAM 3) as labeller or as the deployed model. Fewer than 50 per class: try a prompted model first. More: fine-tune from Objects365 or COCO weights ({{ site.url }}{{ site.baseurl }}/20_open_vocabulary.html, {{ site.url }}{{ site.baseurl }}/42_label_efficient_and_distillation.html).
+5. Adjust for the objects: small objects need a higher input size, a stride-8 or P2 head, STAL or tiling ({{ site.url }}{{ site.baseurl }}/41_small_objects.html); crowds favour one-to-one heads or a DETR over NMS; rotated objects need an OBB head.
+6. Compare latency only within one hardware and runtime setup, end to end including NMS and pre-processing ({{ site.url }}{{ site.baseurl }}/46_measuring_latency.html). The Atlas plots only T4 TensorRT FP16 rows for this reason ({{ site.url }}{{ site.baseurl }}/atlas.html).
+7. Validate on your own data with COCO-style AP plus the deployment metric, across several seeds, and re-check after INT8 quantization ({{ site.url }}{{ site.baseurl }}/08_metrics.html, {{ site.url }}{{ site.baseurl }}/45_quantization_and_compression.html).
+
+## Machine-readable data
+
+- Detector index, 144 records with name, family, tier, paradigm, organisation, year, parameters, GFLOPs, input size, COCO AP, latency, the hardware it was measured on, pre-training, licence, NMS requirement and source: {{ site.url }}{{ site.baseurl }}/assets/data/detectors.json
+- Search index of every page, section, lab and paradigm: {{ site.url }}{{ site.baseurl }}/assets/data/search.json
+- Lab arithmetic as pure JavaScript functions that run under Node (IoU family, NMS variants, AP, six label assigners, the paradigm simulator, token budgets, latency and memory models): {{ site.url }}{{ site.baseurl }}/assets/js/od-core.js
+- Python companion library, tested against torchvision and pycocotools: https://github.com/divine-benevolence/object-detection/tree/main/code
+
+## Interactive labs
+{% for lab in site.data.labs %}
+- [{{ lab.title }}]({{ site.url }}{{ site.baseurl }}/{{ lab.ch }}.html#lab-{{ lab.name }}): {{ lab.desc }}{% endfor %}
+
+## Pages
+{% for item in site.navigation %}{% if item.url == "" %}
+### {{ item.title }}
+{% elsif item.url != "/" %}{% assign path = item.url | remove_first: "/" | append: ".md" %}{% assign pg = site.pages | where: "path", path | first %}
+- [{{ item.title }}]({{ site.url }}{{ site.baseurl }}{{ item.url }}.html): {{ pg.description | default: "" | strip_newlines }}
+{% endif %}{% endfor %}

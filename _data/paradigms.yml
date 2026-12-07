@@ -1,0 +1,10 @@
+# The seven paradigms, in the order (and colour slot) used by every figure in the book.
+# Must agree with OD.PARADIGMS in assets/js/od-core.js (tools/test_labs.js checks it).
+# A chapter lists the paradigms it is about in front matter: `paradigms: [free, e2e]`.
+- { id: twostage, slot: 1, name: "Two-stage",            short: "2-stage",    tag: "Propose regions, then look again.",                  models: "Faster R-CNN, Cascade R-CNN" }
+- { id: anchor,   slot: 2, name: "Dense, anchor-based",  short: "anchors",    tag: "Every cell refines template boxes.",                 models: "SSD, RetinaNet, YOLOv2–v5, v7" }
+- { id: free,     slot: 3, name: "Dense, anchor-free",   short: "points",     tag: "Every cell points at the four edges.",               models: "FCOS, YOLOX, YOLOv8, YOLO11" }
+- { id: e2e,      slot: 4, name: "Dense, NMS-free",      short: "NMS-free",   tag: "Every cell competes; one wins per object.",          models: "YOLOv10, YOLO26" }
+- { id: query,    slot: 5, name: "Query set prediction", short: "queries",    tag: "A fixed set of slots; each claims one object.",      models: "DETR, RT-DETR, D-FINE, RF-DETR" }
+- { id: open,     slot: 6, name: "Open-vocabulary",      short: "open-vocab", tag: "Name what you want; regions are matched to words.",  models: "Grounding DINO, YOLO-World, YOLOE" }
+- { id: gen,      slot: 7, name: "Generative (VLM)",     short: "tokens",     tag: "Write the boxes down, one token at a time.",         models: "Florence-2, Qwen3-VL, Rex-Omni" }

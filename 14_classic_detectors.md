@@ -1,5 +1,9 @@
 ---
 title: "Chapter 14 — Classic Detectors"
+description: "The R-CNN family, SSD, RetinaNet, FCOS, CenterNet, EfficientDet, and when they are still the right answer."
+paradigms: [twostage, anchor, free]
+related:
+  - { id: vision, why: "Where classic detectors sit in computer vision as a whole." }
 ---
 
 [← Back to Table of Contents](./README.md)

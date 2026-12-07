@@ -1,0 +1,28 @@
+# Companion guides by the same author. A chapter lists the ones it relates to in its front matter:
+#   related:
+#     - { id: q-detect, why: "One sentence on what the reader will find there for this chapter." }
+# `site: true` → published GitHub Pages site; otherwise the link goes to the GitHub repository.
+quantization:       { name: "Quantization — The Deep Guide",  url: "https://divine-benevolence.github.io/quantization/", site: true, about: "How networks are compressed into integers and small floats, with live labs" }
+q-detect:           { name: "Q · Detection & Segmentation",   url: "https://divine-benevolence.github.io/quantization/20_detection_and_dense_prediction.html", site: true, about: "Why heads, box regressors and DFL bins quantize worse than classifiers, and what to keep in higher precision" }
+q-cnn:              { name: "Q · What Breaks in a ConvNet",   url: "https://divine-benevolence.github.io/quantization/17_cnn_quantization_anatomy.html", site: true, about: "Depthwise convs, BatchNorm folding and activation ranges in CNN backbones" }
+q-ptq:              { name: "Q · CNN PTQ Recipes",            url: "https://divine-benevolence.github.io/quantization/18_cnn_ptq_practice.html", site: true, about: "Calibrating and quantizing CNN detectors after training" }
+q-qat:              { name: "Q · CNN QAT Recipes",            url: "https://divine-benevolence.github.io/quantization/19_cnn_qat_practice.html", site: true, about: "Quantization-aware training for convolutional models" }
+q-vit:              { name: "Q · Vision Transformers",        url: "https://divine-benevolence.github.io/quantization/21_vision_transformers.html", site: true, about: "Quantizing ViT and DETR-style attention: softmax, LayerNorm and outliers" }
+q-toolchains:       { name: "Q · Vendor & Edge Toolchains",   url: "https://divine-benevolence.github.io/quantization/39_deployment_toolchains.html", site: true, about: "TensorRT, OpenVINO, QNN, CoreML and TFLite quantization paths" }
+q-formats:          { name: "Q · Number Formats",             url: "https://divine-benevolence.github.io/quantization/02_number_formats.html", site: true, about: "INT8, FP8, FP16 and their bit layouts" }
+language-modelling: { name: "Language Modelling — The Guide", url: "https://divine-benevolence.github.io/language-modelling/", site: true, about: "Transformers, LLM training, inference and serving" }
+lm-transformer:     { name: "LM · The Transformer",           url: "https://divine-benevolence.github.io/language-modelling/03_the_transformer.html", site: true, about: "Attention, residual streams and the block that DETR decoders reuse" }
+lm-attention:       { name: "LM · Attention, SDPA & MHA",     url: "https://divine-benevolence.github.io/language-modelling/04_attention_sdpa_and_mha.html", site: true, about: "Scaled dot-product and multi-head attention in detail" }
+lm-multimodal:      { name: "LM · Multimodal Models",         url: "https://divine-benevolence.github.io/language-modelling/08_multimodal_models.html", site: true, about: "Vision encoders, projectors and how VLMs see images" }
+lm-sampling:        { name: "LM · Inference & Sampling",      url: "https://divine-benevolence.github.io/language-modelling/16_inference_and_sampling.html", site: true, about: "Autoregressive decoding: why each box costs tokens and time" }
+lm-alignment:       { name: "LM · Alignment & RL",            url: "https://divine-benevolence.github.io/language-modelling/15_alignment_rlhf_and_beyond.html", site: true, about: "RLHF and GRPO, the rewards behind Rex-Omni and VLM-R1" }
+lm-distill:         { name: "LM · Knowledge Distillation",    url: "https://divine-benevolence.github.io/language-modelling/23_knowledge_distillation.html", site: true, about: "Teacher–student training from the language-model side" }
+lm-gpu:             { name: "LM · GPU Architecture",          url: "https://divine-benevolence.github.io/language-modelling/24_gpu_architecture.html", site: true, about: "SMs, tensor cores, memory hierarchy and the roofline" }
+lm-asics:           { name: "LM · ASICs & Accelerators",      url: "https://divine-benevolence.github.io/language-modelling/27_asics_and_accelerators.html", site: true, about: "NPUs, TPUs and dataflow chips" }
+lm-eval:            { name: "LM · Evaluation & Benchmarks",   url: "https://divine-benevolence.github.io/language-modelling/30_evaluation_and_benchmarks.html", site: true, about: "Benchmark hygiene and saturation, from the LLM side" }
+lm-serving:         { name: "LM · Serving & Deployment",      url: "https://divine-benevolence.github.io/language-modelling/31_serving_and_deployment.html", site: true, about: "Batching, latency and throughput in production" }
+vision:             { name: "Vision",                         url: "https://divine-benevolence.github.io/vision/", site: true, about: "Computer vision with machine learning" }
+metrics:            { name: "Metrics 101",                    url: "https://divine-benevolence.github.io/metrics/", site: true, about: "The metrics used to measure models" }
+chips:              { name: "Chips 101",                      url: "https://divine-benevolence.github.io/chips/", site: true, about: "Transistors to accelerators, memory, interconnects and number formats" }
+pytorch-essentials: { name: "PyTorch Essentials",             url: "https://divine-benevolence.github.io/pytorch-essentials/", site: true, about: "PyTorch 101" }
+model-optimization: { name: "Model Optimization 101",         url: "https://github.com/divine-benevolence/model-optimization", site: false, about: "Making models smaller and faster: pruning, distillation, compilers" }

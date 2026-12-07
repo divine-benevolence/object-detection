@@ -1,5 +1,11 @@
 ---
 title: "Chapter 44 — Hardware & Runtimes"
+description: "GPUs, CPUs, mobile and edge NPUs, MCUs; the operator-support matrix; what breaks on which chip."
+paradigms: [free, e2e, query]
+related:
+  - { id: lm-gpu, why: "GPU architecture: SMs, tensor cores, memory and the roofline." }
+  - { id: lm-asics, why: "NPUs, TPUs and dataflow accelerators." }
+  - { id: chips, why: "The chips themselves, from transistors to interconnects." }
 ---
 
 [← Back to Table of Contents](./README.md)

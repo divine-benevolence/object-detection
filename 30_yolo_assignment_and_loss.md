@@ -1,5 +1,7 @@
 ---
 title: "Chapter 30 — YOLO Axis 4: Assignment & Loss"
+description: "V3 IoU, v5 cross-grid ratios, SimOTA, TAL maths, DFL derivation, dual assignment, STAL, ProgLoss — version by version."
+paradigms: [anchor, free, e2e]
 ---
 
 [← Back to Table of Contents](./README.md)
@@ -191,6 +193,10 @@ centred near (323, 212):
 A 6 × 6 object centred on a grid line contains **no grid point at all** and is never learned. Objects
 of 20–40 px get about as many positives as they have candidates. Above that, every object gets exactly
 10, whatever its size. Chapter 41 builds on this table.
+
+DFL in one picture: the head predicts 16 probabilities for each side of the box, and the edge is their expectation. Move the true distance between two bins to see the two-hot target. Widen the spread to see uncertainty a single number could not express.
+
+<div class="lab" data-lab="dfl"></div>
 
 ---
 

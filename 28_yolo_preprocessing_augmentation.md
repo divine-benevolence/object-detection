@@ -1,5 +1,6 @@
 ---
 title: "Chapter 28 — YOLO Axis 2: Preprocessing & Augmentation"
+description: "Letterbox maths, rect batches, mosaic internals, mixup, copy-paste, close_mosaic, per-version defaults."
 ---
 
 [← Back to Table of Contents](./README.md)

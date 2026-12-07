@@ -1,5 +1,9 @@
 ---
 title: "Chapter 47 — Detection in Production"
+description: "Pipelines, per-class thresholds, calibration, monitoring, data flywheels, failure review."
+paradigms: [free, open, gen]
+related:
+  - { id: lm-serving, why: "Production serving: batching, queues and monitoring." }
 ---
 
 [← Back to Table of Contents](./README.md)

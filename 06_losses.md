@@ -1,5 +1,7 @@
 ---
 title: "Chapter 6 — Losses"
+description: "Focal, QFL, VFL, IoU losses, DFL, L1 — what each fixes and how they are balanced."
+paradigms: [anchor, free, query]
 ---
 
 [← Back to Table of Contents](./README.md)
@@ -87,6 +89,10 @@ its current IoU (detached), not 1, scaled by `gr = 1.0`. FCOS trains a **centre-
 (Chapter 4). Both are separate quality estimators. QFL, VFL and TAL fold quality into the class score
 itself and removed the extra branch from YOLOX onwards. That simplifies the head and removes an
 inconsistency: the two branches were trained on different samples but multiplied at inference.
+
+The lab puts numbers on the imbalance. With 100,000 easy background locations and 10 positives, plain cross-entropy is almost entirely background. Raise γ and watch the share move to the examples that still carry information.
+
+<div class="lab" data-lab="focal"></div>
 
 ---
 

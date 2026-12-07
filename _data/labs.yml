@@ -1,0 +1,19 @@
+# The lab registry: one entry per lab renderer (K.lab('name', …) in assets/js/od-labs-*.js).
+# `ch` is the host page that embeds it with data-lab="name"; tools/test_labs.js checks all three agree.
+# kind: paradigms (how detector families differ) · foundations (the shared mechanics) · systems (deployment numbers)
+- { name: paradigms, ch: 00_grand_overview, kind: paradigms, title: "One scene, seven detectors", desc: "The same image through all seven paradigms, stage by stage: candidates, raw boxes, duplicate removal, result. The fastest way to see how detector families differ." }
+- { name: genome, ch: 01_history, kind: paradigms, title: "The detector genome", desc: "27 detectors × six design decisions, each cell coloured by the paradigm that introduced the choice. Lineage at a glance." }
+- { name: diff, ch: 26_yolo_v8_to_yolo26, kind: paradigms, title: "Two detectors, decision by decision", desc: "Pick any two detectors and see which of the six decisions actually changed." }
+- { name: iou, ch: 03_iou_family, kind: foundations, title: "The IoU family", desc: "Drag two boxes; watch IoU, GIoU, DIoU, CIoU and NWD respond, and see why IoU alone cannot train a box." }
+- { name: grid, ch: 04_anchors_points_queries, kind: foundations, title: "Which grid points can see an object?", desc: "Stride, candidate rule and STAL on a draggable box: the small-object problem in one picture." }
+- { name: assign, ch: 05_label_assignment, kind: foundations, title: "Six assignment rules side by side", desc: "Max-IoU, ATSS, SimOTA, TAL, one-to-one TAL and Hungarian on the same three objects: one-to-many vs one-to-one." }
+- { name: focal, ch: 06_losses, kind: foundations, title: "Focal loss", desc: "Loss curves for each γ, and how much of the total loss comes from easy background." }
+- { name: dfl, ch: 30_yolo_assignment_and_loss, kind: foundations, title: "Distribution focal loss", desc: "A box edge as 16 probabilities: the decoded distance, the two-hot target, and uncertainty." }
+- { name: nms, ch: 07_post_processing, kind: foundations, title: "NMS, one step at a time", desc: "Greedy, Soft and DIoU-NMS on a crowd; find the threshold that deletes the second person." }
+- { name: map, ch: 08_metrics, kind: foundations, title: "AP three ways", desc: "Flip detections between true and false positives and watch the PR envelope, VOC and COCO AP." }
+- { name: letterbox, ch: 10_augmentation, kind: foundations, title: "Letterbox", desc: "Resize, pad and the inverse mapping for any frame and input size." }
+- { name: tokens, ch: 21_llm_based_detection, kind: paradigms, title: "Boxes as text", desc: "Six ways generative detectors write a box, their quantisation error, and the token bill as objects grow." }
+- { name: atlas, ch: atlas, kind: systems, title: "The Detection Atlas", desc: "COCO AP against latency for every model measured on a T4 with TensorRT FP16, coloured by paradigm, with the Pareto frontier." }
+- { name: nmscost, ch: 46_measuring_latency, kind: systems, title: "What NMS costs", desc: "A modelled latency budget: NMS grows with the number of boxes, an NMS-free head does not." }
+- { name: sram, ch: 15_tiny_detectors, kind: systems, title: "Will it fit in SRAM?", desc: "The first layer's peak memory against microcontroller budgets." }
+- { name: tiling, ch: 41_small_objects, kind: systems, title: "Shrink or tile?", desc: "How many pixels a small object keeps at the network input, with and without SAHI-style tiling." }

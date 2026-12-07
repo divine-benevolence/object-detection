@@ -1,5 +1,7 @@
 ---
 title: "Chapter 37 — YOLO Axis 11: Novel Optimisations"
+description: "The techniques behind the modern YOLOs, each with mechanism, cost and an evidence grade: re-param, PGI, dual assignment, MuSGD, STAL, area attention…."
+paradigms: [free, e2e]
 ---
 
 [← Back to Table of Contents](./README.md)
