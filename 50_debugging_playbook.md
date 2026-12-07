@@ -1,5 +1,6 @@
 ---
 title: "Chapter 50 — The Debugging Playbook"
+description: "Symptom → cause → diagnostic → fix, for training, evaluation and deployment failures."
 ---
 
 [← Back to Table of Contents](./README.md)
@@ -17,7 +18,7 @@ what. The rows are grouped by where the symptom appears: data, training, evaluat
 deployment, production.
 
 <div class="callout field"><span class="callout-title">The three universal diagnostics</span>
-<ol style="margin:0.3rem 0 0 1rem">
+<ol>
 <li><b>Look at the pictures.</b> Training batches with labels drawn, predictions on validation images, the exported model's predictions on the same images.</li>
 <li><b>Shrink the problem.</b> One image, one class, one batch, augmentation off, FP32, PyTorch.</li>
 <li><b>Change one thing.</b> Then compare against a baseline measured the same way, with more than one seed.</li>

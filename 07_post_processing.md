@@ -1,5 +1,7 @@
 ---
 title: "Chapter 7 — Post-Processing & NMS"
+description: "Greedy, batched, Soft-, DIoU-, Matrix-NMS, WBF, and why the field spent five years getting rid of NMS."
+paradigms: [twostage, anchor, free, e2e]
 ---
 
 [← Back to Table of Contents](./README.md)

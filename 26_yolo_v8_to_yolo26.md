@@ -1,5 +1,7 @@
 ---
 title: "Chapter 26 — YOLOv8 → YOLO26 (and YOLO27)"
+description: "Anchor-free + DFL, PGI/GELAN, NMS-free dual assignment, C3k2/C2PSA, area attention, hypergraphs, DFL removal, MuSGD."
+paradigms: [free, e2e, query]
 ---
 
 [← Back to Table of Contents](./README.md)
@@ -268,6 +270,12 @@ The design splits by size:
 YOLO27l would be the first Ultralytics model above 60 COCO AP. Its latencies are on a different GPU from
 every T4 number in this book and cannot be compared with them. The architectural message is clear,
 though: at the accuracy end, the YOLO line is adopting the DETR design (Chapter 19).
+
+## What actually changed, decision by decision
+
+Version numbers hide which design decisions moved. Pick any two detectors. Between YOLOv8 and YOLO26 four of the six decisions differ, which is why YOLO26 sits in another paradigm. Between YOLOv8 and YOLO11 none do.
+
+<div class="lab" data-lab="diff"></div>
 
 ---
 

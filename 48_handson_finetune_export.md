@@ -1,5 +1,9 @@
 ---
 title: "Chapter 48 — Hands-On: Fine-Tune, Evaluate, Export"
+description: "YOLO26 and RF-DETR on the same custom dataset, evaluated identically, exported and benchmarked."
+paradigms: [e2e, query]
+related:
+  - { id: q-ptq, why: "Calibrating the exported detector for INT8." }
 ---
 
 [← Back to Table of Contents](./README.md)

@@ -1,5 +1,10 @@
 ---
 title: "Chapter 0 — The Whole Field on One Page"
+description: "The six decisions inside every detector, the model map, and the five chapters to read first."
+paradigms: [twostage, anchor, free, e2e, query, open, gen]
+related:
+  - { id: vision, why: "The wider computer-vision picture this guide zooms in from." }
+  - { id: lm-transformer, why: "The transformer block that query-based and generative detectors are built on." }
 ---
 
 [← Back to Table of Contents](./README.md)
@@ -27,6 +32,12 @@ model in the space, you can predict most of its behaviour before you read its pa
   <div class="diagram-card pink"><div class="card-icon">6</div><div class="card-title">What is it optimised for?</div><div class="card-desc">mAP on COCO, latency on a T4, SRAM on an MCU, recall on a long tail, zero-shot transfer. (Ch 8, 46)</div></div>
 </div>
 </div>
+
+### See the seven paradigms at work
+
+Before the six decisions are taken apart one by one, watch them together. The lab runs one scene through a representative of each paradigm. Step through the four stages to see where the families part ways: what they start from (templates, points, learned queries, or nothing at all), how many boxes fire per object, and whether a fixed IoU rule or the training itself removes the duplicates. Then switch scenes: a crowd, ten-pixel birds, a class no closed-set model knows, a shelf of forty bottles. Click a panel's header to step through that paradigm alone.
+
+<div class="lab" data-lab="paradigms"></div>
 
 ---
 

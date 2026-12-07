@@ -1,5 +1,6 @@
 ---
 title: "Chapter 9 — Datasets, Formats & Annotation"
+description: "COCO, Objects365, LVIS, OpenImages, RF100-VL; COCO JSON vs YOLO txt; label noise, guidelines and auto-labelling."
 ---
 
 [← Back to Table of Contents](./README.md)

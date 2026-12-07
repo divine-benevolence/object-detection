@@ -1,5 +1,9 @@
 ---
 title: "Chapter 42 — Label-Efficient Learning & Distillation"
+description: "Semi-supervised teachers, auto-labelling with foundation models, detector KD, VFM distillation."
+paradigms: [open, gen]
+related:
+  - { id: lm-distill, why: "Knowledge distillation, from the language-model side." }
 ---
 
 [← Back to Table of Contents](./README.md)

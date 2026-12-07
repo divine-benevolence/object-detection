@@ -1,5 +1,12 @@
 ---
 title: "Chapter 45 — Quantising & Compressing Detectors"
+description: "Why detectors quantize worse than classifiers, sensitive layers, PTQ/QAT recipes, pruning."
+paradigms: [free, e2e, query]
+related:
+  - { id: quantization, why: "The full theory and practice of quantization." }
+  - { id: q-detect, why: "Detection and dense prediction under quantization." }
+  - { id: q-ptq, why: "Post-training quantization recipes for CNN detectors." }
+  - { id: q-qat, why: "Quantization-aware training for convolutional models." }
 ---
 
 [← Back to Table of Contents](./README.md)

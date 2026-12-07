@@ -1,5 +1,9 @@
 ---
 title: "Chapter 46 — Measuring Latency Honestly"
+description: "What is in \"1.7 ms\", pre/post-processing, batch, warm-up, throughput vs latency, a reporting template."
+paradigms: [free, e2e, query]
+related:
+  - { id: lm-serving, why: "Batching, latency and throughput in serving systems." }
 ---
 
 [← Back to Table of Contents](./README.md)
@@ -104,6 +108,10 @@ print(sorted(times)[len(times) // 2], sorted(times)[int(0.99 * len(times))])   #
 
 For TensorRT engines, `trtexec --loadEngine=model.engine --warmUp=500 --iterations=1000` reports GPU
 compute time and end-to-end host time (with copies) separately.
+
+Why "excl. NMS" numbers mislead: NMS's cost depends on how many boxes survive the confidence threshold, so it changes from frame to frame. The lab models that dependence. Plug in your own network time and per-pair cost.
+
+<div class="lab" data-lab="nmscost"></div>
 
 ---
 

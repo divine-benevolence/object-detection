@@ -1,5 +1,6 @@
 ---
 title: "Appendix E — Hardware & Export Matrix"
+description: "Runtime × operator support × precision × NMS support × known traps."
 ---
 
 [← Back to Table of Contents](./README.md)

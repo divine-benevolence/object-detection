@@ -1,5 +1,9 @@
 ---
 title: "Chapter 1 — A Short History of Finding Things"
+description: "Viola–Jones → DPM → R-CNN → YOLO/SSD → RetinaNet → DETR → RT-DETR, YOLO26, grounding models and MLLMs: what each era fixed."
+paradigms: [twostage, anchor, free, e2e, query, open, gen]
+related:
+  - { id: vision, why: "Classification and segmentation history, alongside detection’s." }
 ---
 
 [← Back to Table of Contents](./README.md)
@@ -163,6 +167,12 @@ Qwen-VL line (normalised 0–1000 coordinates as plain numbers), Florence-2 (loc
 models handle referring expressions and reasoning ("the cup the person is about to pick up") that
 closed-set detectors cannot express. They are still slower and less complete than dedicated
 detectors on dense scenes (Chapter 21).
+
+## The lineage on one grid
+
+Every era above changed one or two of the six decisions and kept the rest. In the grid below each row is a detector and each cell one decision. A cell's colour is the paradigm that *introduced* that choice, so you can read inheritance straight off a row. Highlight a column to see when each option first appeared.
+
+<div class="lab" data-lab="genome"></div>
 
 ---
 

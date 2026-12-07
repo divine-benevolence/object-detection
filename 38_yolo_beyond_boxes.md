@@ -1,5 +1,7 @@
 ---
 title: "Chapter 38 — YOLO Beyond Boxes"
+description: "Segmentation, pose (RLE), OBB, classification, YOLO-World/YOLOE and tracking: how one head family grew."
+paradigms: [free, e2e, open]
 ---
 
 [← Back to Table of Contents](./README.md)

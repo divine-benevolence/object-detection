@@ -1,5 +1,11 @@
 ---
 title: "Chapter 21 — LLM-Based Detection"
+description: "Boxes as tokens: Kosmos-2 → Qwen3-VL, Florence-2, Rex-Omni, LocateAnything, VLM-R1; why dense detection is hard for LLMs; hybrid pipelines."
+paradigms: [gen, open]
+related:
+  - { id: lm-multimodal, why: "How vision-language models see images." }
+  - { id: lm-sampling, why: "Autoregressive decoding: why every box costs tokens and time." }
+  - { id: lm-alignment, why: "The reinforcement-learning rewards behind Rex-Omni and VLM-R1." }
 ---
 
 [← Back to Table of Contents](./README.md)
@@ -73,6 +79,10 @@ bugs are a convention mismatch. Read the model card, then verify on one image wi
 rounding error is ±0.96 px per coordinate. Harmless for large objects, measurable for 10-pixel ones
 (Chapter 3: one pixel costs an 8×8 box 22% of its IoU). Plain-text numbers on the resized image have the
 same issue at the resize ratio.
+
+Drag the box to see the exact text each model family would write for it. Then raise the object count: every token is one more sequential pass of the language model.
+
+<div class="lab" data-lab="tokens"></div>
 
 ---
 
