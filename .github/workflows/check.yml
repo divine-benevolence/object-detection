@@ -1,0 +1,56 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    name: Build the site, lint sources and data, check links and JSON
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+      - name: Build
+        run: bundle exec jekyll build --baseurl /object-detection -d _site
+        env:
+          LC_ALL: C.UTF-8
+          LANG: C.UTF-8
+      - name: Lint sources and data, check internal links and generated JSON
+        run: python3 tools/check_site.py _site /object-detection
+      - name: Appendix C matches detectors.json
+        run: python3 tools/build_model_index.py --check
+
+  labs:
+    name: Lab arithmetic and registry
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node tools/test_labs.js
+
+  odlab:
+    name: Companion code against torchvision and pycocotools
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: code
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install CPU PyTorch and the test requirements
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
+          pip install -r requirements.txt
+      - run: pytest -q
