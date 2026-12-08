@@ -1,5 +1,10 @@
 ---
 title: "Chapter 52 — The Frontier"
+description: "Detection as language, unified perception, test-time compute, COCO saturation, open problems."
+paradigms: [query, open, gen]
+related:
+  - { id: lm-multimodal, why: "Where multimodal language models are heading." }
+  - { id: lm-eval, why: "Benchmark saturation beyond detection." }
 ---
 
 [← Back to Table of Contents](./README.md)

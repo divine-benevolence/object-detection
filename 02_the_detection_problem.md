@@ -1,5 +1,8 @@
 ---
 title: "Chapter 2 — The Detection Problem, Formally"
+description: "Output sets, box parameterisations, coordinate conventions, the off-by-one wars, and tensor shapes end to end."
+related:
+  - { id: pytorch-essentials, why: "The tensor shapes and indexing used throughout the detection code." }
 ---
 
 [← Back to Table of Contents](./README.md)
@@ -156,24 +159,24 @@ counter-clockwise *on screen*. Two practical traps:
 
 <div class="tensor-flow">
   <div class="tensor-flow-row">
-    <span style="color: var(--text-muted); font-size: 0.75rem; min-width: 170px;">Input batch</span>
+    <span class="ts-name">Input batch</span>
     <div class="tensor-shape"><span class="ts-bracket">[</span><span class="ts-dim batch">B</span><span class="ts-sep">,</span><span class="ts-dim generic">3</span><span class="ts-sep">,</span><span class="ts-dim feature">640</span><span class="ts-sep">,</span><span class="ts-dim feature">640</span><span class="ts-bracket">]</span></div>
-    <span style="color: var(--text-muted); font-size: 0.6875rem; margin-left: 0.5rem;">float, RGB, /255</span>
+    <span class="ts-note">float, RGB, /255</span>
   </div>
   <div class="tensor-flow-row">
-    <span style="color: var(--text-muted); font-size: 0.75rem; min-width: 170px;">Pyramid P3 / P4 / P5</span>
+    <span class="ts-name">Pyramid P3 / P4 / P5</span>
     <div class="tensor-shape"><span class="ts-bracket">[</span><span class="ts-dim batch">B</span><span class="ts-sep">,</span><span class="ts-dim heads">C_l</span><span class="ts-sep">,</span><span class="ts-dim feature">80|40|20</span><span class="ts-sep">,</span><span class="ts-dim feature">80|40|20</span><span class="ts-bracket">]</span></div>
-    <span style="color: var(--text-muted); font-size: 0.6875rem; margin-left: 0.5rem;">strides 8, 16, 32</span>
+    <span class="ts-note">strides 8, 16, 32</span>
   </div>
   <div class="tensor-flow-row">
-    <span style="color: var(--text-muted); font-size: 0.75rem; min-width: 170px;">YOLO raw (one-to-many)</span>
+    <span class="ts-name">YOLO raw (one-to-many)</span>
     <div class="tensor-shape"><span class="ts-bracket">[</span><span class="ts-dim batch">B</span><span class="ts-sep">,</span><span class="ts-dim vocab">4 + K</span><span class="ts-sep">,</span><span class="ts-dim seq">8400</span><span class="ts-bracket">]</span></div>
-    <span style="color: var(--text-muted); font-size: 0.6875rem; margin-left: 0.5rem;">YOLOv8/11/26 export, before NMS</span>
+    <span class="ts-note">YOLOv8/11/26 export, before NMS</span>
   </div>
   <div class="tensor-flow-row">
-    <span style="color: var(--text-muted); font-size: 0.75rem; min-width: 170px;">YOLO26 one-to-one / DETR</span>
+    <span class="ts-name">YOLO26 one-to-one / DETR</span>
     <div class="tensor-shape"><span class="ts-bracket">[</span><span class="ts-dim batch">B</span><span class="ts-sep">,</span><span class="ts-dim seq">300</span><span class="ts-sep">,</span><span class="ts-dim generic">6</span><span class="ts-bracket">]</span></div>
-    <span style="color: var(--text-muted); font-size: 0.6875rem; margin-left: 0.5rem;">x1 y1 x2 y2 score class — final</span>
+    <span class="ts-note">x1 y1 x2 y2 score class — final</span>
   </div>
 </div>
 

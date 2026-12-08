@@ -1,5 +1,9 @@
 ---
 title: "Chapter 19 — Real-Time DETRs & ViT Backbones"
+description: "RT-DETR v1–v4, LW-DETR, D-FINE, DEIM/v2, RF-DETR, EdgeCrafter: how transformers caught YOLO."
+paradigms: [query]
+related:
+  - { id: q-vit, why: "Quantizing the attention, softmax and LayerNorm in real-time DETRs." }
 ---
 
 [← Back to Table of Contents](./README.md)

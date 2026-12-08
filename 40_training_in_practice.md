@@ -1,5 +1,6 @@
 ---
 title: "Chapter 40 — Training Detectors in Practice"
+description: "Fine-tuning vs scratch, small data, long tail, class imbalance, BN with small batches, schedules."
 ---
 
 [← Back to Table of Contents](./README.md)

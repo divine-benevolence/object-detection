@@ -1,5 +1,6 @@
 ---
 title: "Appendix B — Math Reference"
+description: "IoU gradients, focal-loss derivative, DFL optimum, Hungarian matching, AP as an integral, TAL normalisation."
 ---
 
 [← Back to Table of Contents](./README.md)

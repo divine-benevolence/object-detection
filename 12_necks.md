@@ -1,5 +1,7 @@
 ---
 title: "Chapter 12 — Necks"
+description: "FPN, PAN, BiFPN, RepGFPN, gather-and-distribute, hybrid encoders, simple FPN for plain ViTs."
+paradigms: [free, query]
 ---
 
 [← Back to Table of Contents](./README.md)

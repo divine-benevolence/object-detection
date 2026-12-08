@@ -1,5 +1,9 @@
 ---
 title: "Chapter 8 — Metrics"
+description: "AP the way pycocotools computes it, the three interpolation conventions, AP_S/M/L, AR, LVIS AP, TIDE, F1, and the ways mAP misleads."
+related:
+  - { id: metrics, why: "Precision, recall and averaging conventions beyond detection." }
+  - { id: lm-eval, why: "Benchmark hygiene and saturation, seen from the language-model side." }
 ---
 
 [← Back to Table of Contents](./README.md)

@@ -1,5 +1,6 @@
 ---
 title: "Appendix D — Dataset Index"
+description: "Every dataset × size × classes × domain × license × what it is good for."
 ---
 
 [← Back to Table of Contents](./README.md)

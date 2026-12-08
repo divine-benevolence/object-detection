@@ -35,7 +35,7 @@ detection.
 
 - No "revolutionary", "game-changing", "state-of-the-art" without a dated table behind it.
 - No unattributed benchmark numbers. `2× faster` with no hardware, precision and batch size is noise.
-- No emoji in chapter bodies. Emoji are allowed only in `README.md`.
+- No emoji in pages. Icons in figures are limited to the status marks ✓ ✕ ▲.
 - No restating the chapter title as the first sentence.
 
 **Length:** 250–600 lines of Markdown per chapter. Depth chapters (assignment, metrics, the YOLO
@@ -135,13 +135,17 @@ Each thread has a home chapter. Others link back to it instead of re-explaining:
 
 ---
 
-## 4. House style
+## 4. The page standard
 
 ### 4.1 Chapter skeleton
 
 ```markdown
 ---
 title: "Chapter NN — Title"
+description: "One sentence: what the chapter explains, naming its key methods."
+paradigms: [free, e2e]          # the paradigms the chapter is about (ids in §4.3); omit if none
+related:                         # companion guides (ids in _data/related.yml); omit if none
+  - { id: q-detect, why: "One sentence on what the reader will find there for this chapter." }
 ---
 
 [← Back to Table of Contents](./README.md)
@@ -151,7 +155,7 @@ title: "Chapter NN — Title"
 > *"Epigraph that states the chapter's central tension."*
 
 ## Overview
-Two or three sentences + a <div class="diagram"> map.
+Two or three sentences + a map (a .diagram, .flow or .cards block).
 
 ---
 
@@ -166,28 +170,60 @@ Two or three sentences + a <div class="diagram"> map.
 **Next:** [Chapter NN+1 — Title](./NN+1_slug.md) — why it follows.
 ```
 
-### 4.2 Allowed HTML components
+The layout reads the front matter: `description` becomes the page's meta description and its line in
+`llms.txt`; `paradigms` puts paradigm chips under the title and coloured dots beside the chapter on the
+home page; `related` adds companion-guide cards at the end of the article.
 
-Inherited from the house theme: `.diagram`, `.diagram-title`, `.diagram-grid.cols-2/3/4` with
-`.diagram-card` (+ colour) `.card-icon .card-title .card-desc`; `.flow` / `.flow-h` with `.flow-node`
-(colours `accent green blue teal purple orange yellow pink red cyan`, sizes `narrow wide extra-wide`)
-and `.flow-arrow`; `.layer-stack .layer`; `.compare .compare-side.left/.right .compare-title`;
-`.timeline .timeline-item .timeline-year .timeline-title .timeline-desc`; tensor-shape strips
-(`.tensor-flow …`); `<details class="code-fold">`; `.bitfield`.
+### 4.2 Component vocabulary
 
-New in this book:
+The stylesheet (`assets/css/reticle.css`, the **Reticle** design system) defines a fixed set. **Do not
+invent class names, and never use inline styles.** Keep each HTML block contiguous: a blank line inside
+an HTML block breaks kramdown. Inside raw HTML, link to `./NN_slug.html`; `.md` links are rewritten only
+in Markdown syntax.
 
 | Component | Markup | Use for |
-|-----------|--------|---------|
-| Callout | `<div class="callout field">` + `<span class="callout-title">` (variants: note, warn, field, myth) | `field` = practitioner note, `warn` = trap, `myth` = common misconception, `note` = aside |
-| Self-check | `<details class="check"><summary>Question</summary>Answer</details>` | end-of-chapter questions |
-| Badge | `<span class="badge apache">` (variants: apache, agpl, gpl, nc, preview) | licenses, preview status |
-| Lab | `<div class="lab" data-lab="iou">` (iou, nms, map, grid, letterbox, atlas) | interactive widgets (`assets/js/od.js`) |
-| Axis cell | `.axis-grid > .axis-cell (.axis-num .axis-name .axis-q)` | the YOLO matrix |
+|---|---|---|
+| Paradigm chip | `<span class="pd p-ID">Name</span>` (IDs in §4.3) | Naming a paradigm in running text or tables |
+| Paradigm callout | `<div class="callout pd-call p-ID">` + `<span class="callout-title">` | A box about one paradigm's behaviour |
+| Cards | `.cards` > `.card p-ID` (or no colour) with `<span class="k">`, `<h4>`, `<p>` | Families, options, "what changed" |
+| Callout | `<div class="callout field">` + `<span class="callout-title">` (variants `note`, `warn`, `field`, `myth`) | `field` practitioner note, `warn` trap, `myth` misconception, `note` aside |
+| Self-check | `<details class="check"><summary>Question</summary>Answer</details>` | End-of-chapter questions |
+| Badge | `<span class="badge apache">` (`apache`, `agpl`, `gpl`, `nc`, `preview`) | Licences, preview status |
+| Diagram | `.diagram` > `.diagram-title`, `.diagram-grid.cols-2/3/4` > `.diagram-card` (`.card-icon .card-title .card-desc`) | Maps and landscapes |
+| Flow | `.flow` / `.flow-h` > `.flow-node` (sizes `narrow wide extra-wide`) and `.flow-arrow` | Pipelines |
+| Compare | `.compare` > `.compare-side.left/.right` with `.compare-title` | Two-way contrasts |
+| Timeline | `.timeline` > `.timeline-item` (`.timeline-year .timeline-title .timeline-desc`) | History |
+| Layer stack | `.layer-stack` > `.layer` | Layered systems |
+| Tensor strip | `.tensor-flow` > `.tensor-flow-row` with `.ts-name`, `.tensor-shape` (`.ts-dim batch/feature/seq/heads/vocab/generic`), `.ts-note` | Tensor shapes end to end |
+| Axis grid | `.axis-grid` > `.axis-cell` (`.axis-num .axis-name .axis-q`) | The YOLO matrix |
+| Code fold | `<details class="code-fold">` with a `<summary>` that says what and how many lines | Long code |
+| Lab | `<div class="lab" data-lab="NAME"><noscript>What it shows</noscript></div>` | Interactive instruments (§4.5) |
 
-Blank lines inside an HTML block break kramdown. Keep HTML blocks contiguous.
+Colour in figures comes from the paradigm palette (§4.3) or the neutral series `c1`–`c6`. Status
+colours (good, warning, bad) are reserved for status and always come with an icon: ✓, ✕ or ▲.
 
-### 4.3 Math and code
+### 4.3 The seven paradigms and their colours
+
+Every detector belongs to one of seven paradigms. Their ids, order and colours are fixed across the
+whole book: in `_data/paradigms.yml`, in `OD.PARADIGMS` in `assets/js/od-core.js` (the tests check that
+the two agree) and in the `.p-ID` classes, which set `--pc` for any component.
+
+| Slot | id | Name | One line |
+|---|---|---|---|
+| 1 | `twostage` | Two-stage | Propose regions, then look again |
+| 2 | `anchor` | Dense, anchor-based | Every cell refines template boxes |
+| 3 | `free` | Dense, anchor-free | Every cell points at the four edges |
+| 4 | `e2e` | Dense, NMS-free | Every cell competes; one wins per object |
+| 5 | `query` | Query set prediction | A fixed set of slots; each claims one object |
+| 6 | `open` | Open-vocabulary | Name what you want; regions are matched to words |
+| 7 | `gen` | Generative (VLM) | Write the boxes down, one token at a time |
+
+When a chapter compares detectors, it says which paradigm each belongs to and which of the six
+decisions differ: candidates, assignment, box encoding, duplicates, features, vocabulary. The
+comparator on the home page and in Chapter 0 is the reference picture: link to it with
+`./00_grand_overview.html#lab-paradigms?view=focus&focus=ID` rather than redrawing it.
+
+### 4.4 Math and code
 
 - MathJax 3: `$…$` inline, `$$…$$` display with blank lines around it. Every derivation ends with a
   **numerical check** a reader can redo with a calculator.
@@ -196,10 +232,43 @@ Blank lines inside an HTML block break kramdown. Keep HTML blocks contiguous.
 - When `code/odlab` implements an algorithm, the chapter links to the function and the test that
   checks it. If the chapter's formula and `odlab` disagree, one of them is a bug.
 
-### 4.4 Tables
+### 4.5 Labs
+
+- Register each lab in `_data/labs.yml` (`name`, `ch`, `kind`, `title`, `desc`). `kind` is `paradigms`
+  (how detector families differ), `foundations` (the shared mechanics) or `systems` (deployment
+  numbers). `ch` is the host page, which embeds it with `data-lab="NAME"`.
+- Implement it with `K.lab(NAME, {...})` in `assets/js/od-labs-paradigms.js`, `od-labs-foundations.js` or
+  `od-labs-systems.js`, using the kit in `assets/js/od-kit.js`: declarative controls, state, guided
+  `tries`, a `render` that returns `{ html, read, note, csv }`. Keep its arithmetic in pure functions in
+  `assets/js/od-core.js`, so it runs under Node.
+- Every number a chapter quotes from a lab gets a check in `tools/test_labs.js`.
+- Figures follow the data-viz rules: direct labels, ground truth in neutral dashed ink, status colours
+  only with an icon, and "Simulated" or "Modelled" printed on any figure that is not measured data.
+  Latencies from different hardware never share an axis.
+- Every lab state is a URL: `#lab-NAME?key=value` opens a lab configured. Labs must work at phone width:
+  shorten labels below 640 px instead of clipping.
+- Update the lab count on `README.md` and `labs.md` when adding one (the tests check it).
+
+The 16 labs:
+
+| Kind | Labs |
+|---|---|
+| paradigms | `paradigms` (one scene, seven detectors), `genome` (27 detectors × six decisions), `diff` (two detectors, decision by decision), `tokens` (boxes as text) |
+| foundations | `iou`, `grid`, `assign`, `focal`, `dfl`, `nms`, `map`, `letterbox` |
+| systems | `atlas` (the Detection Atlas), `nmscost`, `sram`, `tiling` |
+
+### 4.6 Tables
 
 Comparison tables end with a **"Choose this when"** column. Bold the method name. Numeric columns are
-centred. No more than ~9 columns.
+centred. No more than ~9 columns. Data-driven reference pages may set `wide: true` in front matter.
+
+### 4.7 Generated pages
+
+- **Appendix C** renders `assets/data/detectors.json` (`tools/build_model_index.py`); add a detector to
+  the JSON, never to the page. The same file feeds the Atlas, the Chapter 34 figure
+  (`tools/plot_pareto.py`) and the model results in the site search.
+- `llms.txt` and `assets/data/search.json` are Liquid templates over `_config.yml` navigation, page
+  front matter, `_data/labs.yml` and `_data/paradigms.yml`.
 
 ---
 
@@ -238,3 +307,46 @@ Part IV treats YOLO as a **matrix**, not a timeline. Chapters 24–26 walk the t
 | 11 | Novel optimizations | What was genuinely new in each version, and did it hold up? |
 
 An axis chapter always contains a **version × setting table** for its axis.
+
+---
+
+## 7. Per-chapter completion checklist
+
+A chapter is not done until every box is true.
+
+- [ ] Front matter has `title:` (matching the `# ` heading), `description:`, and `paradigms:` / `related:` where they apply
+- [ ] `[← Back to Table of Contents](./README.md)` is the first line of the body; an epigraph follows the heading
+- [ ] Every detector named is placed in its paradigm, and comparisons name the decisions that differ
+- [ ] Every number is derived, printed by `odlab`, or traced to the References table
+- [ ] Labs used by the chapter are registered, tested and work at phone width
+- [ ] Only §4.2 components; no inline styles; no blank lines inside HTML blocks; raw-HTML links use `.html`
+- [ ] Key Takeaways are claims, not summaries; Check Yourself has three or more questions with answers
+- [ ] Detectors added to `assets/data/detectors.json`; Appendix C regenerated
+- [ ] Chapter listed in `_config.yml` navigation
+
+---
+
+## 8. Checks and maintenance
+
+Run before every push (CI runs the same in `.github/workflows/check.yml`):
+
+```bash
+bundle exec jekyll build --baseurl /object-detection     # the site builds
+node tools/test_labs.js                                  # lab arithmetic, registry and counts
+python3 tools/check_site.py _site                        # internal links, JSON, inline styles, front matter
+python3 tools/build_model_index.py --check               # Appendix C matches detectors.json
+cd code && pytest                                        # odlab against torchvision / pycocotools
+```
+
+---
+
+## Appendix — themes and the appearance menu
+
+The reader's appearance menu opens from an icon-only paint-palette button. Nine themes, picked from a
+grid of miniatures: **field** (the default: a light page with a faint detection grid), paper, slate and
+ink, plus the shared extras blueprint, phosphor, amber, solder and neon. Tokens live on
+`:root[data-theme]`. Every dark theme must also be added to the dark-mode rules (accent, figure palette,
+paradigm colours). The accent is one of eight fixed colours or **Auto** (the default), which takes the
+theme's own accent. Preferences (theme, accent, code theme, text size, prose font, measure, box style,
+motion, grid) are stored in `localStorage['od-prefs']`.
+

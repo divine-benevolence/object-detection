@@ -1,5 +1,6 @@
 ---
 title: "Appendix F — Bibliography"
+description: "The reading list by theme, with a suggested order."
 ---
 
 [← Back to Table of Contents](./README.md)

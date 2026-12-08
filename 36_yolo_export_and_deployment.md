@@ -1,5 +1,9 @@
 ---
 title: "Chapter 36 — YOLO Axis 10: Export & Deployment"
+description: "ONNX, TensorRT, OpenVINO, CoreML, LiteRT, NCNN, RKNN, Hailo; NMS-in-graph vs end-to-end; INT8 pitfalls."
+paradigms: [free, e2e]
+related:
+  - { id: q-toolchains, why: "The INT8 paths in TensorRT, OpenVINO, QNN, CoreML and TFLite." }
 ---
 
 [← Back to Table of Contents](./README.md)

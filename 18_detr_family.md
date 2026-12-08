@@ -1,5 +1,10 @@
 ---
 title: "Chapter 18 — DETR and Its Descendants"
+description: "Set prediction, Hungarian matching, Deformable/Conditional/DAB/DN/DINO, hybrid matching, Co-DETR."
+paradigms: [query]
+related:
+  - { id: lm-transformer, why: "The encoder–decoder transformer that DETR adapts." }
+  - { id: lm-attention, why: "Scaled dot-product and multi-head attention in detail." }
 ---
 
 [← Back to Table of Contents](./README.md)

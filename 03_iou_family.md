@@ -1,5 +1,8 @@
 ---
 title: "Chapter 3 — IoU and Its Family"
+description: "IoU, GIoU, DIoU, CIoU, EIoU, SIoU, NWD, ProbIoU — derived, plotted, gradients checked."
+related:
+  - { id: metrics, why: "IoU among the other overlap and similarity measures." }
 ---
 
 [← Back to Table of Contents](./README.md)

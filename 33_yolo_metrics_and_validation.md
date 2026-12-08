@@ -1,5 +1,9 @@
 ---
 title: "Chapter 33 — YOLO Axis 7: Metrics & Validation"
+description: "How Ultralytics computes mAP vs pycocotools, val-time NMS settings, the fitness score, and reported-speed conventions."
+paradigms: [free, e2e]
+related:
+  - { id: metrics, why: "Precision, recall, F1 and averaging in general." }
 ---
 
 [← Back to Table of Contents](./README.md)

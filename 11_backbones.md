@@ -1,5 +1,10 @@
 ---
 title: "Chapter 11 — Backbones"
+description: "ResNet → CSPDarknet → ELAN/GELAN → RepVGG → HGNetV2 → ViT/DINOv2/v3: what a detector needs from features."
+paradigms: [free, query]
+related:
+  - { id: vision, why: "The backbone families as classifiers, before they became detector features." }
+  - { id: q-cnn, why: "What happens to these backbones when they are quantized." }
 ---
 
 [← Back to Table of Contents](./README.md)

@@ -1,5 +1,7 @@
 ---
 title: "Chapter 23 — YOLO Family Tree & Lineage"
+description: "Who built which YOLO, naming chaos, forks, licenses, and how to read a YOLO paper."
+paradigms: [anchor, free, e2e]
 ---
 
 [← Back to Table of Contents](./README.md)
