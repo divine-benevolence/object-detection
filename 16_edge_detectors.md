@@ -1,5 +1,10 @@
 ---
 title: "Chapter 16 — Edge Detectors"
+description: "Phones, Jetson, NPUs: what makes a model edge-friendly, operator support, and the edge leaderboard."
+paradigms: [free, e2e, query]
+related:
+  - { id: q-toolchains, why: "The vendor toolchains for the NPUs this chapter targets." }
+  - { id: chips, why: "How edge accelerators are built." }
 ---
 
 [← Back to Table of Contents](./README.md)

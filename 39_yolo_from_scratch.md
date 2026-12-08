@@ -1,5 +1,9 @@
 ---
 title: "Chapter 39 — Hands-On: YOLO From Scratch"
+description: "Build, train and evaluate a modern YOLO on a CPU with odlab, then flip it to DFL-free and NMS-free."
+paradigms: [free, e2e]
+related:
+  - { id: pytorch-essentials, why: "The PyTorch basics this hands-on build relies on." }
 ---
 
 [← Back to Table of Contents](./README.md)

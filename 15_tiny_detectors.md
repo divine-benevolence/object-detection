@@ -1,5 +1,10 @@
 ---
 title: "Chapter 15 — Very Tiny Detectors"
+description: "Sub-1 M-parameter and MCU detectors: FOMO, Yolo-Fastest, NanoDet, PicoDet, DEIMv2-Atto, peak-SRAM arithmetic."
+paradigms: [anchor, free, e2e]
+related:
+  - { id: chips, why: "Microcontroller memory and compute, from transistors up." }
+  - { id: q-cnn, why: "INT8 depthwise convolutions and BatchNorm folding, the basis of every tiny detector." }
 ---
 
 [← Back to Table of Contents](./README.md)
@@ -65,6 +70,10 @@ ST's documentation puts the STM32H7 (Cortex-M7) at about 1 GOPS peak for neural-
 the STM32N6's Neural-ART NPU at 600 GOPS. On the former, a 0.5 GOPs model takes at least half a
 second. On the latter, YOLO-class models become feasible. Compute is real, but on CPU-only MCUs memory
 usually rules a model out before compute does.
+
+Try the arithmetic: a 320-pixel RGB input with a 16-channel stride-2 first layer does not fit a 512 KB microcontroller. Greyscale input and a stride-4 stem do.
+
+<div class="lab" data-lab="sram"></div>
 
 ---
 

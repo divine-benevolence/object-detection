@@ -1,5 +1,7 @@
 ---
 title: "Chapter 5 — Label Assignment"
+description: "The hidden heart of detection: max-IoU, ATSS, OTA/SimOTA, TAL, Hungarian, one-to-many vs one-to-one, STAL."
+paradigms: [twostage, anchor, free, e2e, query]
 ---
 
 [← Back to Table of Contents](./README.md)
@@ -166,7 +168,7 @@ YOLO26 options covered below (`test_tal_positives_lie_inside_gt_and_stal_rescues
 <div class="callout note"><span class="callout-title">Note</span>TAL's candidates are points
 <em>inside</em> the box, not inside a centre radius. A tiny object can contain zero grid centres
 at stride 8. Then it is simply not learned. YOLO26's STAL (below) and the grid lab in
-<a href="./04_anchors_points_queries.md">Chapter 4</a> show the fix.</div>
+<a href="./04_anchors_points_queries.html">Chapter 4</a> show the fix.</div>
 
 ---
 
@@ -234,6 +236,10 @@ preview claims to cut this to 0.4 AP on N and S with a training-only "foreground
 | **TAL** | dynamic | top-$k$ = 10 | $\alpha, \beta, k$ | TOOD, YOLOv6 3.0, YOLOv8, YOLO11, YOLO26, PP-YOLOE | The modern YOLO default |
 | **Hungarian** | dynamic, one-to-one | exactly 1 | cost weights | DETR family, D-FINE, RF-DETR | NMS-free, query-based |
 | **Dual (o2m + o2o)** | dynamic | 10 for training head, 1 for deployed head | as TAL + schedule | YOLOv10, YOLO26 | NMS-free deployment of dense CNN detectors |
+
+Run all six rules on the same three objects below: two overlapping people and one small object. Count the positives each object gets. That count, many or exactly one, is what later decides whether the detector needs NMS.
+
+<div class="lab" data-lab="assign"></div>
 
 ---
 

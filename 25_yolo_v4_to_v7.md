@@ -1,5 +1,7 @@
 ---
 title: "Chapter 25 — YOLOv4–v7 and the Forks"
+description: "Bag of freebies, CSP, YOLOv5's engineering, YOLOX, PP-YOLOE, YOLOv6, YOLOv7, DAMO-YOLO, YOLO-NAS, Gold-YOLO."
+paradigms: [anchor, free]
 ---
 
 [← Back to Table of Contents](./README.md)

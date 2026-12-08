@@ -1,5 +1,6 @@
 ---
 title: "Appendix A — Glossary & Symbols"
+description: "Every term and symbol, one canonical definition each."
 ---
 
 [← Back to Table of Contents](./README.md)

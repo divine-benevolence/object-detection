@@ -1,5 +1,9 @@
 ---
 title: "Chapter 20 — Open-Vocabulary & Grounded Detection"
+description: "OWL-ViT/v2, GLIP, Grounding DINO, YOLO-World, YOLOE, DINO-X, T-Rex2, SAM 3."
+paradigms: [open]
+related:
+  - { id: lm-multimodal, why: "The vision–language encoders behind text-prompted detection." }
 ---
 
 [← Back to Table of Contents](./README.md)

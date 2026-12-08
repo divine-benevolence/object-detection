@@ -1,5 +1,9 @@
 ---
 title: "Chapter 13 — Heads"
+description: "Coupled vs decoupled, anchor-based vs free, DFL heads, one-to-one heads, DETR decoders."
+paradigms: [anchor, free, e2e, query]
+related:
+  - { id: q-detect, why: "Why heads, box regressors and DFL bins are the most quantization-sensitive parts." }
 ---
 
 [← Back to Table of Contents](./README.md)

@@ -1,5 +1,9 @@
 ---
 title: "Chapter 51 — The Decision Guide"
+description: "Flowcharts by constraint, each ending in a concrete model and recipe."
+paradigms: [free, e2e, query, open, gen]
+related:
+  - { id: model-optimization, why: "Once the model is chosen: pruning, distillation and compilers." }
 ---
 
 [← Back to Table of Contents](./README.md)

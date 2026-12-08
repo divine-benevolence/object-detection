@@ -1,5 +1,7 @@
 ---
 title: "Chapter 31 — YOLO Axis 5: Training Recipe"
+description: "SGD/AdamW/MuSGD, LR schedules, warm-up, EMA, nominal batch 64, AMP, epochs, Objects365 → COCO, the YOLO26 recipe table."
+paradigms: [free, e2e]
 ---
 
 [← Back to Table of Contents](./README.md)

@@ -1,5 +1,7 @@
 ---
 title: "Chapter 24 — YOLOv1–v3: The Founding Ideas"
+description: "Grid cells, k-means anchors, Darknet, multi-scale heads — with the original equations."
+paradigms: [anchor]
 ---
 
 [← Back to Table of Contents](./README.md)

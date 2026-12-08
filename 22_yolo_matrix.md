@@ -1,5 +1,7 @@
 ---
 title: "Chapter 22 — The YOLO Matrix"
+description: "Eleven orthogonal axes and the version × axis grid: the map for this whole part."
+paradigms: [anchor, free, e2e, query]
 ---
 
 [← Back to Table of Contents](./README.md)

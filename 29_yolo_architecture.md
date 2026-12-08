@@ -1,5 +1,9 @@
 ---
 title: "Chapter 29 — YOLO Axis 3: Architecture Anatomy"
+description: "Every block (C3, C2f, C3k2, ELAN, GELAN, SPPF, C2PSA, A2C2f, RepConv), compound scaling, YAML reading, tensor shapes through YOLO26n."
+paradigms: [free, e2e]
+related:
+  - { id: pytorch-essentials, why: "Reading the blocks and tensor shapes in PyTorch." }
 ---
 
 [← Back to Table of Contents](./README.md)

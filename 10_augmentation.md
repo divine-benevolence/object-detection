@@ -1,5 +1,6 @@
 ---
 title: "Chapter 10 — Augmentation"
+description: "Box-aware geometry, mosaic, mixup, copy-paste, LSJ, letterbox, TTA, and augmentation schedules."
 ---
 
 [← Back to Table of Contents](./README.md)

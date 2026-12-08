@@ -1,5 +1,6 @@
 ---
 title: "Chapter 32 — YOLO Axis 6: Hyperparameter Tuning"
+description: "Genetic evolution, Ray Tune/Optuna, what to tune first, budgets, and the fitness function."
 ---
 
 [← Back to Table of Contents](./README.md)

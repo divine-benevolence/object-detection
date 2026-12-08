@@ -1,5 +1,9 @@
 ---
 title: "Chapter 49 — Hands-On: Zero-Shot → Edge"
+description: "Auto-label with YOLOE / Grounding DINO / a VLM, train a nano model, measure what was lost."
+paradigms: [open, gen, e2e]
+related:
+  - { id: lm-multimodal, why: "The VLMs used as auto-labellers." }
 ---
 
 [← Back to Table of Contents](./README.md)

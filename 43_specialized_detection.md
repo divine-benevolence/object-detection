@@ -1,5 +1,7 @@
 ---
 title: "Chapter 43 — Oriented, 3D, Video & Domain Shift"
+description: "OBB maths, crowded scenes, LiDAR/BEV in brief, tracking-by-detection, domain adaptation."
+paradigms: [twostage, free, query]
 ---
 
 [← Back to Table of Contents](./README.md)

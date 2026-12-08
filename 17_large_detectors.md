@@ -1,5 +1,9 @@
 ---
 title: "Chapter 17 — Large Detectors"
+description: "Co-DETR, DINO with Swin-L/ViT-L, Objects365 pre-training, TTA and ensembles: the 60+ AP club and its cost."
+paradigms: [twostage, query]
+related:
+  - { id: model-optimization, why: "Making large models cheaper once the accuracy is settled." }
 ---
 
 [← Back to Table of Contents](./README.md)

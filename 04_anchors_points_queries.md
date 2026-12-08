@@ -1,5 +1,9 @@
 ---
 title: "Chapter 4 — Anchors, Points and Queries"
+description: "The three ways a network proposes boxes; strides, grids, k-means anchors, the 8,400 number."
+paradigms: [anchor, free, query]
+related:
+  - { id: lm-attention, why: "How object queries attend to image features." }
 ---
 
 [← Back to Table of Contents](./README.md)

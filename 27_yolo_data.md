@@ -1,5 +1,6 @@
 ---
 title: "Chapter 27 — YOLO Axis 1: Data"
+description: "The YOLO label format, data.yaml, dataset sizing, class balance, Objects365 pre-training, auto-annotation."
 ---
 
 [← Back to Table of Contents](./README.md)

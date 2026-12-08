@@ -1,5 +1,7 @@
 ---
 title: "Chapter 41 — Small Objects"
+description: "Why small objects fail, P2 heads, high resolution, SAHI tiling, NWD, STAL, aerial benchmarks."
+paradigms: [free, e2e]
 ---
 
 [← Back to Table of Contents](./README.md)
@@ -186,6 +188,10 @@ when localisation matters. These are cheap at inference (zero cost) but need tra
 Feature-fusion necks that bring high-level semantics down to fine maps (BiFPN, Gold-YOLO's
 gather-and-distribute), dilated or large-kernel convs for context, and super-resolution front-ends.
 The last is rarely worth its cost compared with simply running at a higher resolution.
+
+Resizing and tiling trade differently. The lab shows how many pixels a small object keeps at the network input under each, against the stride-8 grid of the finest head.
+
+<div class="lab" data-lab="tiling"></div>
 
 ---
 
