@@ -93,7 +93,7 @@ Every chapter ends with a `## References` table:
 | $t = p^{\alpha} u^{\beta}$ | task-alignment metric (TAL) |
 | $\rho$, $c$ | centre distance; diagonal of the smallest enclosing box (DIoU family only) |
 | $R$ | `reg_max`, the number of DFL bins |
-| AP, AP$_{50}$, AP$_{75}$, AP$_S$/AP$_M$/AP$_L$ | COCO definitions; AP alone means AP@[.50:.95] |
+| AP, AP<sub>50</sub>, AP<sub>75</sub>, AP$_S$/AP$_M$/AP$_L$ | COCO definitions; AP alone means AP@[.50:.95] |
 
 ### 3.2 The detector fact block
 

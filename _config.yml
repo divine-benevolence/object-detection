@@ -38,11 +38,13 @@ exclude:
   - vendor/
   - .github/
   - node_modules/
+  - CLAUDE.md
 
 # Navigation. Entries with url "" are part headers. `n` is the short label shown in the
 # contents; `ch: true` marks chapters (they get the detection header, the section rail and read tracking).
 navigation:
   - { title: "Home", url: "/", n: "~" }
+  - { title: "The Big Picture", url: "/big_picture", n: "✦" }
   - { title: "0 · Orientation", url: "" }
   - { title: "The Whole Field on One Page", url: "/00_grand_overview", n: "00", ch: true }
   - { title: "A Short History of Finding Things", url: "/01_history", n: "01", ch: true }
@@ -116,6 +118,7 @@ navigation:
   - { title: "The Lab Bench", url: "/labs", n: "L" }
   - { title: "Detection Atlas", url: "/atlas", n: "M" }
   - { title: "Authoring Standard", url: "/PROMPT", n: "P" }
+  - { title: "Sources & Further Reading", url: "/sources", n: "§" }
 
 defaults:
   - scope:

@@ -146,7 +146,7 @@
       if (ths.length > 6) w.classList.add('wide');
       t.parentNode.insertBefore(w, t); w.appendChild(t);
     });
-    $$('h2', content).forEach(function (h) {
+    $$('h2', content).filter(function (h) { return !h.closest('.tour, .ten'); }).forEach(function (h) {
       if (/key takeaways/i.test(h.textContent)) { h.classList.add('h-end'); var ul = h.nextElementSibling; if (ul && ul.tagName === 'UL') ul.classList.add('takeaways'); }
       if (/^(references|check yourself|sources|further reading)/i.test(h.textContent.trim())) h.classList.add('h-end');
     });
@@ -160,7 +160,7 @@
   // ---------------------------------------------- per-page TOC and section rail
   var toc = $('#rfToc'), rail = $('#rail'), secs = [];
   if (content && (toc || rail)) {
-    $$('h2', content).forEach(function (h) {
+    $$('h2', content).filter(function (h) { return !h.closest('.tour, .ten'); }).forEach(function (h) {
       if (h.closest('.lab, .hs-head')) return;
       var t = h.textContent.replace(/#$/, '').trim(), s = { h: h, t: t };
       if (toc) { var li = document.createElement('li'), a = document.createElement('a'); a.href = '#' + h.id; a.textContent = t; li.appendChild(a); toc.appendChild(li); s.a = a; }

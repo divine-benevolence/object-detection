@@ -68,7 +68,7 @@ The same one-pixel shift costs a small box far more IoU:
 | 64 × 64 | 1 px in x | 63 × 64 = 4,032 | 4,160 | **0.969** |
 
 At COCO's 0.75 and 0.9 thresholds an 8-pixel object is barely matchable under ordinary annotation
-noise. That is one reason AP$_S$ is always the lowest number in a COCO table, and the reason NWD
+noise. That is one reason AP<sub>S</sub> is always the lowest number in a COCO table, and the reason NWD
 exists (below and Chapter 41).
 
 ### The gradient problem

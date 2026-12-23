@@ -193,7 +193,7 @@ Fine-tuned on RF100-VL, it reaches 61.6 AP (reported in its paper and quoted by 
 
 | Benchmark | What it measures | Note |
 |---|---|---|
-| **LVIS minival / val, AP$_r$** | 1,203 classes, long tail | The main OV metric; AP$_r$ = rare classes |
+| **LVIS minival / val, AP<sub>r</sub>** | 1,203 classes, long tail | The main OV metric; AP<sub>r</sub> = rare classes |
 | **COCO zero-shot** | 80 classes, model trained without COCO *images* | COCO's classes are almost all in Objects365, so the *classes* are not novel |
 | **ODinW-13 / 35** | transfer to 13 / 35 diverse small datasets | Closer to real deployment; Qwen3-VL reports 48.6 mAP on ODinW-13 (Ch 21) |
 | **RF100-VL** | 100 domains, zero/few-shot and fine-tuned | Includes medical, aerial, industrial |

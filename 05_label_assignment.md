@@ -156,7 +156,7 @@ Ultralytics uses $\alpha = 0.5$ and $\beta = 6.0$ (TOOD's paper used $\alpha = 1
 $B$ wins by 4.6×. With $\beta = 6$, localisation quality dominates the ranking. The soft target then
 teaches B's classification score to rise toward 0.8. Over training, high scores come to *mean*
 good boxes. This is why NMS on TAL-trained models keeps well-localised boxes, and part of why
-TAL-based YOLOs gained AP$_{75}$ over their predecessors.
+TAL-based YOLOs gained AP<sub>75</sub> over their predecessors.
 
 **Normalisation check.** If an object's best $t$ is 0.203 and its best IoU 0.80, a positive with
 $t = 0.10$ gets soft target $0.10 \times 0.80 / 0.203 = 0.394$.

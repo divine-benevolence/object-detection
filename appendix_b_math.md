@@ -93,8 +93,8 @@ The box losses of each positive are weighted by $\hat t$, and all terms are divi
 ## B.5 SimOTA's dynamic k
 
 Cost for candidate $i$ and object $j$:
-$C_{ij} = \text{BCE}_{\text{cls}} + 3\,(-\log u_{ij}) + \lambda\, \mathbb{1}[i \notin \text{centre region}_j]$
-with a large $\lambda$. Object $j$ takes its $k_j = \max\big(1, \lfloor \sum \text{top-10}_i\, u_{ij} \rfloor\big)$
+$C\_{ij} = \text{BCE}\_{\text{cls}} + 3\,(-\log u\_{ij}) + \lambda\, \mathbb{1}[i \notin \text{centre region}\_j]$
+with a large $\lambda$. Object $j$ takes its $k\_j = \max\big(1, \lfloor \sum \text{top-10}\_i\, u\_{ij} \rfloor\big)$
 cheapest candidates; conflicts go to the cheaper object. (Chapter 5.)
 
 ---
@@ -113,16 +113,16 @@ with $(\lambda_{cls}, \lambda_{L1}, \lambda_{giou}) = (2, 5, 2)$ and a focal-sty
 ## B.7 AP as an integral
 
 For one class, sort detections by score; precision and recall at rank $n$ are
-$P_n = \text{TP}_n / n$ and $R_n = \text{TP}_n / G$. The interpolated precision is
-$p_{\text{interp}}(r) = \max_{r' \ge r} p(r')$, and
+$P\_n = \text{TP}\_n / n$ and $R\_n = \text{TP}\_n / G$. The interpolated precision is
+$p\_{\text{interp}}(r) = \max\_{r' \ge r} p(r')$, and
 
 $$\text{AP} = \int_0^1 p_{\text{interp}}(r)\, dr.$$
 
 | Convention | Approximation |
 |---|---|
-| VOC 2007 | $\frac{1}{11} \sum_{r \in \{0, 0.1, \dots, 1\}} p_{\text{interp}}(r)$ |
+| VOC 2007 | $\frac{1}{11} \sum\_{r \in \{0, 0.1, \dots, 1\}} p\_{\text{interp}}(r)$ |
 | VOC 2010+ ("all points") | Exact area under the step envelope |
-| COCO | $\frac{1}{101} \sum_{r \in \{0, 0.01, \dots, 1\}} p_{\text{interp}}(r)$, averaged over IoU 0.50:0.05:0.95, classes and (maxDets, area) settings |
+| COCO | $\frac{1}{101} \sum\_{r \in \{0, 0.01, \dots, 1\}} p\_{\text{interp}}(r)$, averaged over IoU 0.50:0.05:0.95, classes and (maxDets, area) settings |
 | Ultralytics built-in | Trapezoid integral of the envelope sampled at the same 101 recall points |
 
 (Chapters 8, 33.)

@@ -1,0 +1,163 @@
+# Each chapter told to a ten-year-old. Shown at the end of the page by _includes/ten.html. Key: file name. a: paragraphs, t: something to try.
+big_picture:
+  a: ["You look out of the window and say: there is a dog, there is a car. For you this is so easy that you do not even notice it. A computer sees only a huge table of numbers.", "So it plays a game. It asks at thousands of places: is something here? What is it? How far does it reach to the left, the right, up and down? Then it throws away all the answers it is not sure of, and keeps one frame for each thing."]
+  t: "Take a photo from a magazine and draw a frame around everything you can name. Let someone else do the same with another copy. Where do your frames differ?"
+00_grand_overview:
+  a: ["If you build a bicycle, you decide a few things: how many wheels, chain or belt, thick or thin tyres. Afterwards every bicycle in the world fits somewhere in your list.", "It is the same with programs that find things in pictures. There are hundreds with strange names, but only six questions that each of them has answered in its own way."]
+  t: "Think of five questions that tell all shoes in your home apart. Is there a pair for which all the answers are the same?"
+01_history:
+  a: ["At first people told the computer: a face has two dark spots and below them a bright one. That worked for faces that look straight at you, and for nothing else.", "Then people stopped explaining and showed it a million pictures instead. The computer found out by itself what to look at. Since then it gets better every year."]
+  t: "Describe a cat with rules only, without the word cat. Can you find a picture of a cat to which your rules do not fit?"
+02_the_detection_problem:
+  a: ["A treasure map needs two things: what is there, and where. Only gold is not enough, and only a cross is not enough either.", "For each thing the computer writes down a name and four numbers: where the frame starts and where it ends. Then it adds how sure it is. That is all it ever answers."]
+  t: "Put a grid of squared paper over a photo and tell someone on the phone where the dog is, with four numbers only. Can they draw the frame?"
+03_iou_family:
+  a: ["Two towels lie on the beach, partly on top of each other. How well do they match? You compare the piece where both lie with the whole area that is covered.", "If they lie exactly on each other, you get one. If they do not touch, you get zero. With this number a computer can tell how good its frame is."]
+  t: "Cut two equal squares out of paper and push them over each other until the shared part is half of the covered area. It is more than you think."
+04_anchors_points_queries:
+  a: ["How do you begin when you look for things in a big picture? You can lay ready-made frames everywhere and see which one nearly fits. You can point with your finger to every spot and ask. Or you send out a hundred helpers, and each looks for one thing.", "All three ways work. They only differ in who has to tidy up afterwards."]
+  t: "Hide ten small things in a room. Search once in rows, square by square, and once with three helpers who go where they like. Who finds something twice?"
+05_label_assignment:
+  a: ["A big dog lies on nine floor tiles. Which tile has to say: dog here? If all of them say it, you hear it nine times. If only one may, it hardly gets any practice.", "In lessons it must be decided who is responsible for which thing. This choice sounds boring, but it changes how well everybody learns."]
+  t: "Five friends stand around a chair. You ask: who is closest? Is it always clear? Think up a rule for when it is a tie."
+06_losses:
+  a: ["In hide-and-seek someone says warmer or colder. Without that you would search for ever.", "The computer gets such hints after each picture: your frame is too far left, and it was a cat, not a dog. And because most of the picture is just empty street, the easy hints there count only a little."]
+  t: "Draw a frame around a thing with your eyes closed while someone says only warmer or colder. How many tries do you need?"
+07_post_processing:
+  a: ["The teacher asks something, and five children call out the same answer. You write it down only once: the one who was most certain. If somebody says something else, you write that down as well.", "The computer does this with its frames. But careful: if two people stand very close, it may think they are one."]
+  t: "Lay ten paper frames on a photo, several on the same thing. Keep the best, take away those that overlap it a lot, and repeat. Do two neighbours survive?"
+08_metrics:
+  a: ["One child finds eight of ten Easter eggs, but also brings along five stones. Another one finds only five eggs and no stone at all. Who was better?", "It depends on what matters to you. So you measure both: how much was found, and how much of it was right. Out of both you make one mark."]
+  t: "Hide ten buttons and let two people search, one very careful, one very fast. Count what was found and what was wrong. Who wins?"
+09_datasets_and_annotation:
+  a: ["If your vocabulary book says that cow means horse, you will learn it wrongly, however hard you work.", "Computers learn from pictures on which people have drawn frames. People get tired, forget one, or draw too large. So it pays to look at the book before you study with it."]
+  t: "Draw frames around all the people in a busy picture. Do it again tomorrow. Did you forget someone, or draw differently?"
+10_augmentation:
+  a: ["If you have seen a dog only on grass and in sunshine, you might not recognise it in the snow at night.", "So the pictures are mirrored, made darker, cut and glued together from four pieces. From one picture you get a hundred. Only the frames must come along, otherwise they sit on nothing."]
+  t: "Hold a photo in front of a mirror, darken it, cover half of it. When do you no longer recognise the thing? That is one step too much."
+11_backbones:
+  a: ["One eye only sees edges and colours. The next stage sees corners and wheels. After many stages someone says: a bicycle.", "This row of eyes is the biggest part of every detector. Usually it is not built new; you take one that has already looked at millions of pictures."]
+  t: "Look at a thing through a small roll of paper, only a tiny bit at a time. What do you recognise? How many bits does it take until you know what it is?"
+12_necks:
+  a: ["From a tower you see the whole town, but no faces. On the street you see faces, but not the town. If the two people have a phone, they know everything together.", "In a detector there are such towers of different heights. The neck is the telephone between them, so that small and big things are both found."]
+  t: "One person looks at a picture from far away, another one through a magnifying glass at one spot. What does each know alone, and what do they know together?"
+13_heads:
+  a: ["In the end somebody has to give the answer. Two questions are open: what is it, and where exactly are its edges? They are quite different. For the name you look at the middle, for the edges at the border.", "So there are often two specialists, one for each question."]
+  t: "Look at a picture and say only what is in it. Then draw only the outlines. Did your eyes look at the same places?"
+14_classic_detectors:
+  a: ["You can search in two ways. Either you first mark all places where something might be, and then look closely at each. Or you walk through once and say at once what you see.", "The first way takes longer and is more exact. The second is fast. Both are still used today."]
+  t: "Look for all the letters e on a newspaper page. First with marking and checking, then in one go. Time both and count the ones you missed."
+15_tiny_detectors:
+  a: ["A computer smaller than a coin has room for a few words, not for a library. And yet it should notice that somebody is at the door.", "So you ask it for less: not a perfect frame, only a dot where somebody is. If you ask cleverly, even a very small head can help."]
+  t: "Describe a photo in five words so that someone can choose it from ten photos. Which five words are enough?"
+16_edge_detectors:
+  a: ["A cook in a tiny caravan kitchen cooks differently from one in a hotel. There is one flame, two pots, and not every recipe works.", "A telephone or a small camera is such a kitchen. The best program is not the biggest one, but the one that uses what is there and does not need a pot that is missing."]
+  t: "Plan a meal with one pot and no oven. Which favourite dish drops out, and what could you swap?"
+17_large_detectors:
+  a: ["If time and money do not matter, you ask ten experts, let each look three times, and take the best of it. The result is a little better and costs a lot.", "Sometimes this is worth it, for example when a doctor needs it, or when a big program is to teach a small one."]
+  t: "Guess the number of sweets in a jar. Then ask five people and take the middle. How much better was it, and how much longer did it take?"
+18_detr_family:
+  a: ["A hundred children with empty sheets each get the order: draw one thing from this picture, and agree among yourselves so that nobody draws the same thing. Those who find nothing write: nothing.", "That needs practice at first, because they have to talk. But then nobody has to tidy up afterwards, since no thing is there twice."]
+  t: "Look at a picture with four friends. Each names one thing, all at the same moment. How often did two say the same? Try it again after agreeing."
+19_realtime_detrs_and_vit:
+  a: ["The hundred children who talk to each other were clever but slow. Then people noticed: not everyone has to talk to everyone the whole time. You talk where it matters, and start with good guesses.", "Suddenly they were as quick as the ones who simply shout. Since then there has been a race between the two."]
+  t: "Sort a deck of cards with three friends: once discussing everything, once with each taking one colour. What do you still have to talk about?"
+20_open_vocabulary:
+  a: ["A dog that knows only three words fetches ball, stick and slipper. If you say umbrella, it looks at you.", "New detectors have read a great deal. You may say: the red cup with the handle broken off, and they look for it, although nobody ever practised that. You only have to describe it well."]
+  t: "Ask someone to fetch a thing without naming it: only colour, shape and what it is for. How many tries?"
+21_llm_based_detection:
+  a: ["Someone looks at a picture and simply writes: the dog starts at 318 and ends at 384. They write one number after another, as if it were a story.", "This is handy, because you can talk with them about it. But if a hundred sheep stand in the picture, they need long and lose count. For counting sheep there are better helpers."]
+  t: "Write down the place of every thing on your table with two numbers each. With three things it is easy. And with thirty?"
+22_yolo_matrix:
+  a: ["There is a family whose children are all called the same, only with a number. Each is a bit different: one runs faster, one sees better, one was brought up by other people.", "If you want to compare them, you make a table: a row for each child, a column for each question. Then you see at a glance what really changed."]
+  t: "Make a table of your family or friends: height, eye colour, favourite food, how fast they run. In which column do they differ most?"
+23_yolo_family_tree:
+  a: ["If a cake recipe is passed on, everybody changes something. After ten years there are twenty recipes with the same name, and nobody knows any more which one is grandma's.", "It is like that with YOLO. The numbers do not always say what is newer or better. So you look who wrote it, what was changed, and whether you may use it."]
+  t: "Ask three people for their pancake recipe. What is the same in all of them? What did somebody add?"
+24_yolo_v1_to_v3:
+  a: ["Before, computers looked at a picture two thousand times. Then someone had the idea: look only once. Lay a grid over it, and each square says what is in its middle.", "The first try was fast but rough, and it overlooked small things. The third one had three grids, a coarse, a medium and a fine one. That idea has lasted until today."]
+  t: "Lay a grid of 3 by 3 over a picture; each square may name only one thing. What gets lost? And with 6 by 6?"
+25_yolo_v4_to_v7:
+  a: ["Sometimes nobody invents a new engine, but someone collects all the good little tricks: better tyres, thinner oil, a new saddle. Together they make a much faster bicycle.", "In these years many groups did that at the same time. The most important thing was not even the speed, but that suddenly anyone could try it."]
+  t: "Improve a paper plane in five small steps, one change at a time, and measure after each. Which trick brought the most?"
+26_yolo_v8_to_yolo26:
+  a: ["At first the grid used ready-made frames as a help. Then it learned without. Then it still had to tidy up double answers. Then it learned to give each answer only once.", "So over the years more and more was left out. It is an art to take something away and still get better."]
+  t: "Write the way to your school. Now cross out as many words as you can without anyone getting lost. How short does it get?"
+27_yolo_data:
+  a: ["If you want to teach someone mushrooms and show them ninety-nine of one kind and one of another, they will always guess the first kind.", "So before you start, you count: how many pictures of each kind? Are some empty as well, so that it learns to say nothing is there?"]
+  t: "Sort a box of toys by kind and count. If a robot learned only from this box, what would it know well, and what hardly at all?"
+28_yolo_preprocessing_augmentation:
+  a: ["Every picture has to fit into the same square letter box. If you simply squash it, all people get fat. So you make it smaller and fill the rest with grey strips.", "And when the computer has found something, you have to calculate back where it was in the original picture. If you forget that, all the frames sit in the wrong place."]
+  t: "Draw a long picture small on a square sheet without squashing it. How wide are the strips? Mark a point and find it again in the original."
+29_yolo_architecture:
+  a: ["From twenty kinds of building bricks you can build a small car or a big one with the same plan: you only take more of each, or wider ones.", "That is how one YOLO is made into five sizes. If you know the bricks, you can read the plan of each version, and you see that much is the same."]
+  t: "Build a small house from bricks, write down the plan, and build it again twice as large. Which bricks did you need more than twice as often?"
+30_yolo_assignment_and_loss:
+  a: ["Who in the team is responsible for the ball? In one version it is the one standing nearest. In another it is the one who has played best so far. In the newest there are many in training but only one in the match.", "With every new version these rules were changed, and often it helped more than a bigger team."]
+  t: "Play catch with the rule: only the one nearest to the ball may run. Then: everyone may. Which way teaches you more, and which one is a mess?"
+31_yolo_training_recipe:
+  a: ["For bread the ingredients are only half. The other half is how warm, how long and in which order. If you change the oven, you have to test again.", "Learning also has a recipe: how big the steps are, how many pictures at once, and when you stop mixing. Good recipes are written down, so that others get the same bread."]
+  t: "Write down the recipe for your best paper plane so exactly that someone else can fold one that flies as far."
+32_yolo_hyperparameter_tuning:
+  a: ["An old radio has twenty knobs. You will never try all positions. So you turn the most important one first, listen, and leave alone what makes no difference.", "And you do not turn the knobs while you are still using the wrong station. First everything has to be right, then you fine-tune."]
+  t: "Mix the best hot chocolate with ten tries. Which ingredient do you change first? Write down each try."
+33_yolo_metrics_and_validation:
+  a: ["Two children say: I jumped three metres. One measured from the line, the other from the toe. The numbers are the same, and yet not.", "It is the same with programs. Before you compare two marks, you ask: same pictures? Same rules? Same clock? Often the difference then disappears."]
+  t: "Measure the same jump in three ways: from the line, from the toe, from the heel. How large is the difference? Larger than between two children?"
+34_yolo_family_performance:
+  a: ["In a race there are fast ones and strong ones. If you draw a dot for each, some lie at the edge: nobody is faster and stronger at the same time. Only those are worth looking at.", "But look also who had better shoes. Some programs were allowed to practise with many more pictures."]
+  t: "Draw dots for ten things to eat: to the right how healthy, upwards how tasty. Which ones lie at the edge, so that none beats them in both?"
+35_yolo_ease_of_use_and_licensing:
+  a: ["A friend lends you their tent. They say: you may use it, but if you make it better, you have to show everyone how. Another one says: do what you like.", "Programs come with such rules as well. It is best to read them before the trip, not on the third night."]
+  t: "Think up three rules for lending your favourite game. What may someone do, what must they do, and what is forbidden?"
+36_yolo_export_and_deployment:
+  a: ["You have written a play and want to perform it in another country. It has to be translated. Most of it is easy, but some jokes do not work.", "A program that has learned on one computer has to be translated for others too. Afterwards you check with the same pictures whether it still says the same."]
+  t: "Translate a sentence into another language and let someone translate it back. What has changed?"
+37_yolo_novel_optimizations:
+  a: ["Some people sell you magic shoes. They say: with these you run faster. Maybe. But was it the shoes, or did you sleep better?", "So for each trick there is a mark here: how it works, what it costs, and how good the proof is."]
+  t: "Test a trick, for example whether chewing gum helps with sums. Five rounds with, five without. Are you sure of the result?"
+38_yolo_beyond_boxes:
+  a: ["A frame around a banana also contains a lot of table. Sometimes you want to cut out the banana exactly. Or know where the elbows of a dancer are. Or put a frame at an angle around a ship.", "All of this can be done by the same program. You just give it another hand at the end."]
+  t: "Draw a frame around a person, then their exact outline, then only dots for the joints. What does each of them tell you that the others do not?"
+39_yolo_from_scratch:
+  a: ["If you have taken a clock apart and put it together again, you know what each wheel is for. Buying one would have been quicker.", "In this chapter you build a small detector yourself, piece by piece. It will not win a race. But afterwards nothing about the big ones is a secret."]
+  t: "Take apart an old pen or torch and put it together again. Which part surprised you?"
+40_training_in_practice:
+  a: ["If you can already ride a scooter, you learn to ride a bicycle faster. You need not start from zero.", "Computers can build on something too. You take one that has seen a lot and show it your own few pictures. You only change a little, so that it does not forget what it knew."]
+  t: "Learn a new card game that is similar to an old one. What did you not have to learn again? What got in your way?"
+41_small_objects:
+  a: ["An aeroplane high in the sky is just a dot. If you make the photo smaller, even the dot is gone.", "So with small things you must not make the picture smaller. You cut it into tiles and look at each one closely. It takes longer, but you find the plane."]
+  t: "Look at a photo from three metres away and name the smallest thing you can see. Then with a roll of paper as a telescope, piece by piece. What did you find now?"
+42_label_efficient_and_distillation:
+  a: ["To draw frames on ten thousand pictures is terribly boring. So a clever program does the first round, and a human only checks where it was unsure.", "Or the big one teaches the small one, just as an older sister helps with homework. But if she is wrong, the little one learns it wrongly as well."]
+  t: "Sort twenty photos with a friend: they sort first, you only check those they were unsure of. How much time did you save, and what slipped through?"
+43_specialized_detection:
+  a: ["Seen from above, ships lie crosswise. In the fog you see little. In a film the same person is there in every picture, and you want to know who is who.", "For such cases normal frames are not enough. You turn them, give them a depth, or connect them over time with a thread."]
+  t: "Film ten seconds of a street. Follow one person with your finger. When do you lose them, and how do you find them again?"
+44_hardware_and_runtimes:
+  a: ["A lorry, a bicycle and a pair of skates all bring you forward, but not on every path. On ice the lorry is no good.", "Computers are just as different. Some can do one kind of sum terribly fast and others not at all. So first ask where your program is to live, and only then choose it."]
+  t: "Think of five ways to transport a wardrobe, a letter and a goldfish. Which vehicle fits which?"
+45_quantization_and_compression:
+  a: ["If you may only say whole metres, you can describe a football pitch, but not a pencil. A frame needs exact numbers, a name does not.", "So a program can calculate roughly almost everywhere, and becomes small and quick. Only at the very end, at the edges of the frames, it should be more careful."]
+  t: "Draw a frame with a ruler that has only marks every two centimetres. How far off are you with a big thing, and how far with a small one?"
+46_measuring_latency:
+  a: ["Someone says: I need two minutes to school. They mean only the ride. Putting on shoes, looking for the key and parking the bike they left out.", "Programs boast in this way as well. An honest clock starts when the picture arrives and stops when the answer is there. And you measure many times, not just the best one."]
+  t: "Time brushing your teeth: only the brushing, and then everything from standing up to sitting down. How many times longer is the second?"
+47_production_systems:
+  a: ["A lifeguard is not finished once they can swim. They look every day, notice when the water changes, and write down what happened.", "A camera that looks for people has to be looked after too. In winter everyone wears hats, and suddenly it is wrong more often. Someone has to notice."]
+  t: "Look out of the window at the same time on three days. What would be different for a camera: light, rain, clothes? What could confuse it?"
+48_handson_finetune_export:
+  a: ["Two cooks get the same basket of vegetables, the same kitchen and the same hour. Only then can you say who cooks better.", "In this chapter two programs learn with the same pictures and are tested in the same way. At the end you have a table that you made yourself, and need not believe anyone."]
+  t: "Test two pens fairly: same paper, same hand, same sentence. What do you have to keep the same so that it counts?"
+49_handson_zero_shot_to_edge:
+  a: ["A professor who knows everything is expensive and slow. But for one afternoon you can hire them to show things to an apprentice. After that the apprentice works alone.", "Here a big program draws the frames, a tiny one learns from them, and lives in a small camera. At the end you measure what got lost on the way."]
+  t: "Explain a game to someone and let them explain it to a third person. What was missing at the end?"
+50_debugging_playbook:
+  a: ["A doctor does not cut at once. They ask: since when, where, what did you eat? Often the answer is simple.", "If a program finds nothing, it is seldom the clever part. Mostly the frames were shifted or the colours swapped. So first look at ten pictures with your own eyes."]
+  t: "Let someone secretly swap one thing in your room. Find it by asking yes-or-no questions only. How many do you need?"
+51_decision_guide:
+  a: ["If you buy a pet, you do not ask: which is the best animal? You ask: how much room do I have, who walks it, may it make noise?", "It is the same here. Begin with what you cannot change, and most of them drop out. Choose among the rest, and try it with your own pictures."]
+  t: "Write down three things that your next bicycle must have, and three that would be nice. How many in the shop window are left?"
+52_frontier:
+  a: ["Once there was one program for finding, one for cutting out, one for reading and one for talking. Now they grow together into one that looks and tells you about it.", "But it still counts badly, it is slow, and it sometimes sees things that are not there. So there is enough left to do, perhaps for you."]
+  t: "Think of something that no camera today can recognise, but that you see at once. Why is it difficult?"

@@ -1,0 +1,64 @@
+# The Big Picture: one card per stop. h heading, p paragraphs, go links [label, page]. Drawing: assets/js/bigpic.js.
+- h: "A street"
+  p: ["You see it at once: a car, a bicycle, a dog, somebody walking it, a traffic light. And did you notice the person far away?", "This page follows <strong>this one picture</strong> through a detector. The street is drawn, and the detector is a small simulation that behaves like a real one. Every number is calculated in your browser."]
+  go: [["The whole field on one page", 00_grand_overview], ["History", 01_history]]
+- h: "What the computer gets"
+  p: ["No street, only a table of numbers: 640 places across, 384 down, and three colours for each. The person far away is 14 numbers wide.", "Between this table and the word “person” lies the whole subject."]
+  go: [["The detection problem", 02_the_detection_problem]]
+- h: "What we want back"
+  p: ["For each thing a <strong>name</strong>, a <strong>frame</strong> made of four numbers, and how sure the detector is. Here there are 6 things.", "People have drawn such frames on hundreds of thousands of photos. That is the textbook. If the textbook is wrong, the pupil is too."]
+  go: [["Datasets and annotation", 09_datasets_and_annotation]]
+- h: "How good is a frame?"
+  p: ["Lay the guess on the right frame. Divide the shared part by everything that the two cover together. Here that is 0.56. The number is called <strong>IoU</strong>, intersection over union.", "One means perfect, zero means they do not touch. You will meet it at almost every step: in learning, in tidying up, and in the marks."]
+  go: [["IoU and its family", 03_iou_family]]
+- h: "Ask everywhere"
+  p: ["The detector does not know where to look, so it asks at every place of a grid. A fine grid for small things, a coarse one for big things: 5,040 places together.", "In front of the grids sits the <strong>backbone</strong>, which turns dots into edges, wheels and legs. The <strong>neck</strong> lets the three grids talk to each other."]
+  go: [["Backbones", 11_backbones], ["Necks", 12_necks]]
+- h: "Three ways to ask"
+  p: ["Lay ready-made frames on every place and correct the one that nearly fits. Or let each place point to the four edges. Or send out a few hundred seekers, and each takes one thing.", "Nearly every detector of the last ten years is a version of one of these three."]
+  go: [["Anchors, points, queries", 04_anchors_points_queries], ["The DETR family", 18_detr_family]]
+- h: "Everybody shouts"
+  p: ["The places near the dog all see the dog, and each says so. After the unsure ones are dropped, 30 frames are left for 6 things.", "This is not a mistake. In lessons many places were praised for the same dog, because this teaches faster."]
+  go: [["Heads", 13_heads]]
+- h: "Tidying up"
+  p: ["Take the surest frame. Throw away all others with the same name that overlap it a lot. Take the next one. This is <strong>NMS</strong>, and 30 frames become 7.", "Seven, not six: the person far away is there twice, because two tiny frames hardly overlap. Newer detectors learn to speak only once and need no tidying."]
+  go: [["Post-processing and NMS", 07_post_processing], ["YOLOv8 to YOLO26", 26_yolo_v8_to_yolo26]]
+- h: "Who is responsible?"
+  p: ["On the medium grid 12 places lie inside the frame of the dog. Which of them have to answer for it? If you choose too few, they learn slowly. If you choose too many, they learn nonsense at the edge.", "This choice is called <strong>label assignment</strong>. Often it changes the result more than a bigger network."]
+  go: [["Label assignment", 05_label_assignment], ["The same, version by version", 30_yolo_assignment_and_loss]]
+- h: "Learning"
+  p: ["At first the frame is anywhere. A <strong>loss</strong> says how far off it is, and all the numbers in the network move a tiny bit. In the drawing the overlap grows from 0.09 to 0.92 in four jumps.", "In reality it takes hundreds of thousands of such steps, with a recipe for how big each may be."]
+  go: [["Losses", 06_losses], ["Training in practice", 40_training_in_practice]]
+- h: "The report"
+  p: ["Sort all answers by how sure they are and go down the list. How many of the things have been found by now? How much of it was right? The area under this curve is the mark, <strong>AP</strong>.", "Here it is 1.00, although one answer is wrong. The wrong one comes last, after everything has been found. So always look at the list too, not only at the mark."]
+  go: [["Metrics", 08_metrics], ["How YOLOs are measured", 33_yolo_metrics_and_validation]]
+- h: "Small things"
+  p: ["In the photo from the camera the person far away was 42 dots wide. The picture was made three times smaller for the network, so 14 are left. On the finest grid that is 1.75 squares.", "With so little there is hardly anything to recognise. What helps: a larger picture, a finer grid, or looking at the photo tile by tile."]
+  go: [["Small objects", 41_small_objects]]
+- h: "One picture, many lessons"
+  p: ["Mirrored, darkened, or glued together from four. The detector gets to see the street in many ways, and so it does not learn that dogs always walk to the right.", "For the last lessons the glued pictures are usually switched off, so that it ends with real ones."]
+  go: [["Augmentation", 10_augmentation], ["Preprocessing for YOLO", 28_yolo_preprocessing_augmentation]]
+- h: "Say what you are looking for"
+  p: ["An ordinary detector knows a fixed list of names. An <strong>open-vocabulary</strong> detector compares places in the picture with words, so you can ask for things that were on no list.", "It is a good teacher as well: it draws the frames, and a small fast detector learns from them."]
+  go: [["Open-vocabulary detection", 20_open_vocabulary], ["From zero-shot to the edge", 49_handson_zero_shot_to_edge]]
+- h: "Or write it down"
+  p: ["A language model that can see writes the frame as text. For the dog that takes about 21 pieces, one after the other.", "You can talk with it about the picture. But a whole flock of sheep takes long, and it miscounts."]
+  go: [["Detection with language models", 21_llm_based_detection]]
+- h: "A dozen years"
+  p: ["In 2014 each picture was looked at about two thousand times. In 2015 YOLO looked only once. In 2020 DETR gave its answer as a set, without tidying up. Since then the two families have learned from each other.", "The name YOLO belongs to nobody. Very different groups have used it, and a higher number does not always mean better."]
+  go: [["The YOLO matrix", 22_yolo_matrix], ["Family tree", 23_yolo_family_tree], ["Classic detectors", 14_classic_detectors]]
+- h: "More than frames"
+  p: ["With another head at the end the same network cuts out the dog, finds the joints of a person, or tells how deep the car is. If you link the frames from picture to picture, you get a <strong>track</strong>: person number 7, seen for four seconds.", "The expensive part, the seeing, is shared by all of them."]
+  go: [["YOLO beyond boxes", 38_yolo_beyond_boxes], ["Oriented, 3D and video", 43_specialized_detection]]
+- h: "Quick enough"
+  p: ["A camera with thirty pictures a second leaves 33.3 milliseconds for each. The network is only one part. Shrinking, tidying up and drawing count as well.", "Advertisements often give only the time of the network. Measure the whole way, many times, on the machine that will do the work."]
+  go: [["Measuring latency", 46_measuring_latency], ["Hardware and runtimes", 44_hardware_and_runtimes]]
+- h: "Rough numbers"
+  p: ["For small chips the numbers are rounded to 256 steps. The big car does not mind: 98 % overlap. The person far away does: only 86 % is left.", "So the last few layers, which say where the edges are, are usually kept more exact."]
+  go: [["Quantising detectors", 45_quantization_and_compression], ["Export and deployment", 36_yolo_export_and_deployment]]
+- h: "A year on the lamp post"
+  p: ["The detector is hanging outside. In autumn it gets dark early, people wear hoods, and the share of people found falls from 86 to 69 %. Nobody changed the program. The world changed.", "So you keep watching, collect the pictures it got wrong, and teach it again. The numbers in this last drawing are invented; the story is not."]
+  go: [["Detection in production", 47_production_systems], ["The debugging playbook", 50_debugging_playbook]]
+- h: "The whole picture"
+  p: ["Pixels go in; places are asked; frames come out; doubles go. Around it are lessons, marks, words, clocks and weather.", "If you want to know what fits your own street, begin with the six questions at the lower right and the decision guide."]
+  go: [["The decision guide", 51_decision_guide], ["The Detection Atlas", atlas], ["The frontier", 52_frontier]]

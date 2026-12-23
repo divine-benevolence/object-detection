@@ -36,11 +36,11 @@ dataset in one table, see [Appendix D](./appendix_d_datasets.md).
 
 | Dataset | Images | Classes | Boxes | Why it matters | Choose it when |
 |---|---|:---:|---|---|---|
-| **PASCAL VOC 2007/2012** | ~10k / ~11.5k trainval | 20 | ~25k / ~27k | Historical baseline; AP$_{50}$ | Reproducing pre-2016 work; quick sanity checks |
+| **PASCAL VOC 2007/2012** | ~10k / ~11.5k trainval | 20 | ~25k / ~27k | Historical baseline; AP<sub>50</sub> | Reproducing pre-2016 work; quick sanity checks |
 | **COCO 2017** | 118k train / 5k val / 41k test | 80 | ~860k train | *The* benchmark; AP@[.5:.95]; masks; crowd regions | Comparing with the literature |
 | **Objects365** (v1 / v2) | ~600k / ~2M | 365 | ~10M / ~30M | The pre-training set behind YOLO26, LW-DETR, RF-DETR, D-FINE-O365, DINO | Pre-training a detector backbone + head |
 | **Open Images V7** | ~1.9M with boxes | 600 boxable | ~16M | Scale, hierarchy, group-of boxes | Broad-coverage pre-training; hierarchical labels |
-| **LVIS v1** | ~164k (COCO images) | 1,203 | ~1.3M (masks) | Long tail; federated evaluation; AP$_r$ | Open-vocabulary and long-tail research |
+| **LVIS v1** | ~164k (COCO images) | 1,203 | ~1.3M (masks) | Long tail; federated evaluation; AP<sub>r</sub> | Open-vocabulary and long-tail research |
 | **CrowdHuman** | 15k train | 1 (+ visible/full/head) | ~470k humans, ~22.6/image | Crowds and occlusion | Pedestrian detection, NMS research |
 | **WIDER FACE** | 32k | 1 | ~394k faces | Extreme scale range | Face detection |
 | **DOTA v1.0 / v2.0** | 2.8k / 11k aerial | 15 / 18 | 188k / 1.8M oriented | Oriented boxes, tiny objects, huge images | OBB and aerial (Ch 43) |
@@ -59,7 +59,7 @@ Two trends matter more than any single row:
    comparing two experiments (Chapter 34).
 2. **Benchmarks moved from "how good on COCO" to "how good after fine-tuning on *your* data".**
    RF100-VL (Roboflow, 2025) evaluates fine-tuning across 100 diverse datasets. On it the ranking of
-   real-time detectors differs from COCO. RF-DETR's README lists YOLO26-N at 52.0 AP$_{50:95}$ and
+   real-time detectors differs from COCO. RF-DETR's README lists YOLO26-N at 52.0 AP<sub>50:95</sub> and
    D-FINE-N at 58.2 on RF100-VL, even though they are 40.3 and 42.7 on COCO under the same harness.
 
 ---
@@ -132,7 +132,7 @@ document is the cheapest accuracy improvement in this book. It must answer:
 
 Measure **inter-annotator agreement** by having two people label the same 100 images and computing the
 IoU of matched boxes and the F1 of their matching. If two careful humans agree at IoU 0.85, a model
-cannot be meaningfully evaluated at AP$_{90}$ on that data.
+cannot be meaningfully evaluated at AP<sub>90</sub> on that data.
 
 <div class="callout field"><span class="callout-title">Field note</span>Label 200 images,
 train a quick model, and look at its false positives with the guideline open. Most "model errors" in

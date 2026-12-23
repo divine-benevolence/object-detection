@@ -1,0 +1,8 @@
+- title: "Software that made this site"
+  items:
+    - { n: "Jekyll and kramdown", by: "Jekyll and kramdown contributors", u: "https://github.com/jekyll/jekyll", w: "build the pages on GitHub Pages" }
+    - { n: "MathJax", by: "MathJax Consortium", u: "https://github.com/mathjax/MathJax", w: "formulas" }
+    - { n: "Space Grotesk", by: "Florian Karsten", u: "https://github.com/floriankarsten/space-grotesk", w: "headings, SIL Open Font License" }
+    - { n: "Newsreader", by: "Production Type", u: "https://github.com/productiontype/Newsreader", w: "text, SIL Open Font License" }
+    - { n: "IBM Plex", by: "IBM", u: "https://github.com/IBM/plex", w: "interface and code, SIL Open Font License" }
+    - { n: "Playwright", by: "Microsoft", u: "https://github.com/microsoft/playwright", w: "checks of every page in a browser" }

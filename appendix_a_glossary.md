@@ -27,9 +27,9 @@ One canonical definition per term, with the chapter that develops it.
 | $\gamma, \alpha$ | Focal-loss focusing and balancing parameters | 6 |
 | `reg_max` | Number of DFL bins per box edge (16 in v8/11, 1 in YOLO26) | 6, 29 |
 | $\tau$ | Confidence threshold; also EMA time constant in Chapter 31 | 7, 31 |
-| AP$_{50}$, AP$_{75}$, AP | Average precision at IoU 0.5, 0.75, and averaged over 0.50:0.05:0.95 | 8 |
-| AP$_S$, AP$_M$, AP$_L$ | COCO AP for areas < 32², 32²–96², > 96² pixels | 8 |
-| AR$_{100}$ | Average recall with at most 100 detections per image | 8 |
+| AP<sub>50</sub>, AP<sub>75</sub>, AP | Average precision at IoU 0.5, 0.75, and averaged over 0.50:0.05:0.95 | 8 |
+| AP<sub>S</sub>, AP<sub>M</sub>, AP<sub>L</sub> | COCO AP for areas < 32², 32²–96², > 96² pixels | 8 |
+| AR<sub>100</sub> | Average recall with at most 100 detections per image | 8 |
 
 ---
 

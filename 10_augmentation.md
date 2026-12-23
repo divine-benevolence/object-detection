@@ -99,7 +99,7 @@ it works:
 
 - **Context diversity.** Objects appear next to unrelated scenes, so the model cannot lean on co-occurrence.
 - **Scale.** Each source image is effectively downscaled, so mosaic produces many small objects. This
-  is good for AP$_S$ and bad if your deployment objects are always large.
+  is good for AP<sub>S</sub> and bad if your deployment objects are always large.
 - **Batch statistics.** Every sample contains four images, which stabilises BatchNorm at small batch sizes.
 - **More positives per image.** DEIM's *Dense O2O* uses exactly this to give one-to-one DETR training
   more matched queries per image.

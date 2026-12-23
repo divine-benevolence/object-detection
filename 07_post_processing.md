@@ -131,7 +131,7 @@ higher-scoring box. It compensates by how suppressed that higher box is itself:
 
 $$\text{decay}_j = \min_{i:\, s_i > s_j} \frac{f(\text{IoU}_{ij})}{f(\text{IoU}_{\cdot,i})}, \qquad f(x) = e^{-\sigma x^2}$$
 
-where $\text{IoU}_{\cdot,i} = \max_{k: s_k > s_i} \text{IoU}_{ki}$. One matrix operation, no loop. It
+where $\text{IoU}\_{\cdot,i} = \max\_{k: s\_k > s\_i} \text{IoU}\_{ki}$. One matrix operation, no loop. It
 suits hardware that dislikes data-dependent control flow. PP-YOLOE and PicoDet use it.
 `test_matrix_nms_decays_duplicates`.
 

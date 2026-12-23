@@ -202,7 +202,7 @@ N…2XL sizes are points on that front. This is why the input resolutions are un
 704, 880) and why the same procedure can be run per dataset.
 
 **The fine-tuning claim.** RF-DETR is designed and evaluated for how well it *fine-tunes*. On RF100-VL
-(100 datasets), its README shows RF-DETR-N at 57.7 AP$_{50:95}$ vs YOLO26-N at 52.0 and YOLO11-N at
+(100 datasets), its README shows RF-DETR-N at 57.7 AP<sub>50:95</sub> vs YOLO26-N at 52.0 and YOLO11-N at
 55.3. The authors credit DINOv2 pre-training for transfer to small, unusual datasets. Treat it as
 author-measured, with every model run in one harness, which is better than mixing published numbers.
 

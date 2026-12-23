@@ -127,9 +127,9 @@ A line of tiny YOLO-style detectors by dog-qiuqiu targeting ARM CPUs with NCNN.
 
 | Model | Params | GFLOPs | Input | COCO | Reported latency |
 |---|:---:|:---:|:---:|:---:|---|
-| **Yolo-FastestV1.1** | 0.35 M | 0.252 | 320 | AP$_{50}$ 24.4 | 4.23 ms, Kirin 990, 4 cores |
-| **Yolo-FastestV2** | 0.25 M | 0.212 | 352 | AP$_{50}$ 24.1 | 3.29 ms, Kirin 990, 4 cores |
-| **FastestDet** | 0.24 M | — | 352 | AP$_{50}$ 25.3, AP 13.0 | 23.5 ms RK3568 (A55, 4 cores, NCNN); 28 ms on the RK3568 NPU |
+| **Yolo-FastestV1.1** | 0.35 M | 0.252 | 320 | AP<sub>50</sub> 24.4 | 4.23 ms, Kirin 990, 4 cores |
+| **Yolo-FastestV2** | 0.25 M | 0.212 | 352 | AP<sub>50</sub> 24.1 | 3.29 ms, Kirin 990, 4 cores |
+| **FastestDet** | 0.24 M | — | 352 | AP<sub>50</sub> 25.3, AP 13.0 | 23.5 ms RK3568 (A55, 4 cores, NCNN); 28 ms on the RK3568 NPU |
 
 FastestDet is anchor-free with a single detection scale and simplified post-processing. These models are
 for application processors (phones, Rockchip boards), not MCUs, but they mark the floor of COCO accuracy:
@@ -228,7 +228,7 @@ matter as much as the backbone, even at this scale.**
 
 Report at least these, measured on the device:
 
-1. task metric on *your* data (F1 at the deployment threshold, or AP$_{50}$),
+1. task metric on *your* data (F1 at the deployment threshold, or AP<sub>50</sub>),
 2. peak SRAM and flash from the toolchain's memory report,
 3. latency per frame *including* pre-processing (resize, colour conversion) and post-processing,
 4. energy per inference, if battery-powered.

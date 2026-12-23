@@ -53,7 +53,7 @@ open-vocabulary ones (Grounding DINO, DINO-X).
 | **Latency** | comparable to Faster R-CNN-FPN at similar FLOPs |
 | **Pre-training** | ImageNet |
 | **License** | Apache-2.0 |
-| **Known failure modes** | ~500 epochs to converge; AP$_S$ well below Faster R-CNN; single-scale C5 features |
+| **Known failure modes** | ~500 epochs to converge; AP<sub>S</sub> well below Faster R-CNN; single-scale C5 features |
 
 **Set loss.** After Hungarian matching $\hat{\sigma}$ (Chapter 5), the loss is
 

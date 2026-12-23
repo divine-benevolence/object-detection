@@ -60,8 +60,8 @@ of a box is $\Pr(\text{class}_i \mid \text{object}) \cdot \text{confidence}$.
 
 ### The loss
 
-A sum of squared errors, with indicators $\mathbb{1}_{ij}^{\text{obj}}$ (predictor $j$ in cell $i$ is
-responsible for an object) and $\mathbb{1}_{ij}^{\text{noobj}}$:
+A sum of squared errors, with indicators $\mathbb{1}\_{ij}^{\text{obj}}$ (predictor $j$ in cell $i$ is
+responsible for an object) and $\mathbb{1}\_{ij}^{\text{noobj}}$:
 
 $$\begin{aligned}
 \mathcal{L} = \;& \lambda_{\text{coord}} \sum_{i,j} \mathbb{1}_{ij}^{\text{obj}} \big[(x_i - \hat{x}_i)^2 + (y_i - \hat{y}_i)^2\big] + \lambda_{\text{coord}} \sum_{i,j} \mathbb{1}_{ij}^{\text{obj}} \big[(\sqrt{w_i} - \sqrt{\hat{w}_i})^2 + (\sqrt{h_i} - \sqrt{\hat{h}_i})^2\big] \\
@@ -167,11 +167,11 @@ early form of the open-vocabulary detection of Chapter 20.
 | **Paradigm** | anchors at three scales |
 | **Assignment** | per GT, the single best-IoU anchor (across all scales) is positive; other anchors with IoU > 0.5 are ignored |
 | **Post-processing** | NMS |
-| **COCO AP (sizes)** | 608 px: 33.0 AP, 57.9 AP$_{50}$ at 51 ms; 320 px: 28.2 AP at 22 ms (Titan X) |
-| **Latency** | AP$_{50}$ comparable to RetinaNet (57.5) at ~3.8× the speed |
+| **COCO AP (sizes)** | 608 px: 33.0 AP, 57.9 AP<sub>50</sub> at 51 ms; 320 px: 28.2 AP at 22 ms (Titan X) |
+| **Latency** | AP<sub>50</sub> comparable to RetinaNet (57.5) at ~3.8× the speed |
 | **Pre-training** | ImageNet (Darknet-53) |
 | **License** | Darknet |
-| **Known failure modes** | weak at high IoU (AP$_{75}$); "YOLOv3 struggles to get the boxes perfectly aligned" |
+| **Known failure modes** | weak at high IoU (AP<sub>75</sub>); "YOLOv3 struggles to get the boxes perfectly aligned" |
 
 ### What changed
 
@@ -194,11 +194,11 @@ The paper lists failed attempts: linear (instead of sigmoid) offset activations,
 objectness term and conditional class predictions already separate easy negatives. Its candour set a
 standard that later papers rarely matched.
 
-### The AP$_{50}$ vs AP story
+### The AP<sub>50</sub> vs AP story
 
-YOLOv3's AP$_{50}$ (57.9) matched RetinaNet's, but its COCO AP (33.0) was well below RetinaNet's 39.1.
+YOLOv3's AP<sub>50</sub> (57.9) matched RetinaNet's, but its COCO AP (33.0) was well below RetinaNet's 39.1.
 High-IoU localisation remained YOLO's weakness. Closing this gap took CIoU (v4), better assignment
-(SimOTA, TAL) and distribution-based box regression (DFL in v6/v8). By YOLOv8, AP$_{75}$ / AP$_{50}$
+(SimOTA, TAL) and distribution-based box regression (DFL in v6/v8). By YOLOv8, AP<sub>75</sub> / AP<sub>50</sub>
 ratios were comparable to two-stage detectors.
 
 ---
@@ -228,7 +228,7 @@ ratios were comparable to two-stage detectors.
 - YOLOv2 was an ablation-driven recipe: BatchNorm, high-res pre-training, k-means anchors, sigmoid
   offsets, passthrough, multi-scale training. 78.6 mAP on VOC at 40 FPS.
 - YOLOv3 added Darknet-53, three scales with 3 anchors each, an ignore band, and BCE classes. It matched
-  RetinaNet at AP$_{50}$ but not at high IoU.
+  RetinaNet at AP<sub>50</sub> but not at high IoU.
 - The high-IoU localisation gap is the thread that connects v1 to v8.
 
 ## Check Yourself

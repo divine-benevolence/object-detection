@@ -24,6 +24,11 @@ jobs:
           LANG: C.UTF-8
       - name: Lint sources and data, check internal links and generated JSON
         run: python3 tools/check_site.py _site /object-detection
+      - name: The sources page is up to date, and the owner's rules hold
+        run: |
+          pip install pyyaml
+          python3 tools/build_sources.py --check
+          python3 tools/check_reader.py _site /object-detection
       - name: Appendix C matches detectors.json
         run: python3 tools/build_model_index.py --check
 
@@ -36,6 +41,7 @@ jobs:
         with:
           node-version: "22"
       - run: node tools/test_labs.js
+      - run: node tools/test_bigpic.js
 
   odlab:
     name: Companion code against torchvision and pycocotools

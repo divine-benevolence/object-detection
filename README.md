@@ -12,7 +12,8 @@ description: "How machines find, box and name things, from IoU to YOLO26, real-t
 <h1 class="hh-title">Object <span class="det brk">Detection<span class="det-tag">object <b>0.99</b></span></span></h1>
 <p class="hh-dek">How machines find, box and name things: from IoU to YOLO26, real-time DETRs, open-vocabulary models and language models that write boxes as text. Every detector in the book is one of <b>seven paradigms</b>. Each paradigm is a different answer to the same six design questions, and the lab below shows all seven on the same image.</p>
 <div class="hh-cta">
-<a class="primary" href="#lab-paradigms">See the seven paradigms ↓</a>
+<a class="primary" href="big_picture.html">See the big picture →</a>
+<a href="#lab-paradigms">The seven paradigms ↓</a>
 <a href="00_grand_overview.html">Start at Chapter 0</a>
 <a href="labs.html">The Lab Bench</a>
 <a href="atlas.html">The Detection Atlas</a>

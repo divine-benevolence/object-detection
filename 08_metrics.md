@@ -105,16 +105,16 @@ sentence in a paper.
 | Metric | IoU thresholds | Area | maxDets |
 |---|---|---|---|
 | **AP** (the headline, often called mAP) | 0.50:0.05:0.95 (10 values) | all | 100 |
-| AP$_{50}$ | 0.50 | all | 100 |
-| AP$_{75}$ | 0.75 | all | 100 |
-| AP$_S$ / AP$_M$ / AP$_L$ | 0.50:0.95 | < 32², 32²–96², > 96² | 100 |
-| AR$_1$ / AR$_{10}$ / AR$_{100}$ | 0.50:0.95 | all | 1 / 10 / 100 |
-| AR$_S$ / AR$_M$ / AR$_L$ | 0.50:0.95 | as above | 100 |
+| AP<sub>50</sub> | 0.50 | all | 100 |
+| AP<sub>75</sub> | 0.75 | all | 100 |
+| AP<sub>S</sub> / AP<sub>M</sub> / AP<sub>L</sub> | 0.50:0.95 | < 32², 32²–96², > 96² | 100 |
+| AR<sub>1</sub> / AR<sub>10</sub> / AR<sub>100</sub> | 0.50:0.95 | all | 1 / 10 / 100 |
+| AR<sub>S</sub> / AR<sub>M</sub> / AR<sub>L</sub> | 0.50:0.95 | as above | 100 |
 
 Details that matter:
 
 - **AP averages ten IoU thresholds**, so it rewards *localisation precision*. A model that improves
-  AP$_{75}$ by 3 and leaves AP$_{50}$ unchanged gains about 1.5 AP. COCO's 2014 paper describes the
+  AP<sub>75</sub> by 3 and leaves AP<sub>50</sub> unchanged gains about 1.5 AP. COCO's 2014 paper describes the
   0.5:0.95 average as deliberately rewarding better localisation.
 - **"mAP" vs "AP".** COCO calls the class-averaged number "AP". Most papers write "mAP". They are the
   same number.
@@ -122,11 +122,11 @@ Details that matter:
   box area. A thin diagonal object has a large box and a small mask, so it counts as "small". A custom
   dataset converted to COCO JSON usually sets `area = w × h`. Small/medium/large splits are then not
   comparable with COCO's.
-- **Size buckets on COCO**: 41% of objects are small, 34% medium, 24% large (Lin et al., 2014). AP$_S$
+- **Size buckets on COCO**: 41% of objects are small, 34% medium, 24% large (Lin et al., 2014). AP<sub>S</sub>
   is the lowest number in every table, for the reasons in Chapters 3, 4 and 41.
-- **`-1`** means "no ground truth in this bucket". pycocotools excludes it from averages. A validation set with no object larger than 96² prints AP$_L$ = −1.
+- **`-1`** means "no ground truth in this bucket". pycocotools excludes it from averages. A validation set with no object larger than 96² prints AP<sub>L</sub> = −1.
 - **AR** is the maximum recall reached with at most $k$ detections per image, averaged over IoU
-  thresholds and classes. AR$_{100}$ is a property of the *candidate set*, not of ranking. A model can
+  thresholds and classes. AR<sub>100</sub> is a property of the *candidate set*, not of ranking. A model can
   have high AR and poor AP if its scores rank badly.
 
 ---
@@ -138,8 +138,8 @@ Details that matter:
 LVIS has 1,203 categories, and images are **not exhaustively annotated** for every category. Each image
 lists *positive* categories (all instances annotated), *negative* categories (verified absent), and
 *not-exhaustive* flags. A detection of a category that is unverified for that image is neither TP nor FP.
-Results are split by frequency: **AP$_r$** (rare: 1–10 training images), **AP$_c$** (common), and
-**AP$_f$** (frequent). AP$_r$ is the number open-vocabulary papers chase (Chapter 20).
+Results are split by frequency: **AP<sub>r</sub>** (rare: 1–10 training images), **AP<sub>c</sub>** (common), and
+**AP<sub>f</sub>** (frequent). AP<sub>r</sub> is the number open-vocabulary papers chase (Chapter 20).
 
 **AP$^{\text{fixed}}$** (Dave et al., 2021). With a per-image cap of 300 detections, a model can win
 AP by spreading low-confidence guesses for rare classes across images. The fixed variant instead caps
@@ -153,11 +153,11 @@ counts for "animal" when the ground truth says so), and has **group-of** boxes: 
 similar objects. Detections inside a group-of box count as a single TP. Scores are not comparable
 with COCO AP.
 
-### Datasets that report AP$_{50}$ only
+### Datasets that report AP<sub>50</sub> only
 
-VOC, many industrial benchmarks and RF100-VL report AP$_{50}$ alongside AP. When the task only needs
-"is it there and roughly where" (counting, alarms, coarse localisation), AP$_{50}$ is the
-operationally relevant number. Do not optimise AP$_{75}$ you will never use.
+VOC, many industrial benchmarks and RF100-VL report AP<sub>50</sub> alongside AP. When the task only needs
+"is it there and roughly where" (counting, alarms, coarse localisation), AP<sub>50</sub> is the
+operationally relevant number. Do not optimise AP<sub>75</sub> you will never use.
 
 ---
 
@@ -220,7 +220,7 @@ deployment domain.</div>
   The same detections gave 0.614, 0.625 and 0.629 in our worked example.
 - COCO AP averages ten IoU thresholds and therefore rewards precise boxes. Size buckets use mask area
   on COCO, and `-1` means an empty bucket.
-- LVIS (federated labels, AP$_r$, AP$^{\text{fixed}}$) and Open Images (hierarchy, group-of) are not
+- LVIS (federated labels, AP<sub>r</sub>, AP$^{\text{fixed}}$) and Open Images (hierarchy, group-of) are not
   comparable with COCO AP.
 - TIDE-style error decomposition says *why* AP is low. Background errors are often missing labels.
 - Deployment cares about precision and recall at one threshold. Compare models there, per class.

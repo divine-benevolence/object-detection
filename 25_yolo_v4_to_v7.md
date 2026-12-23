@@ -41,7 +41,7 @@ choices side by side.
 | **Paradigm** | anchors at three scales |
 | **Assignment** | multiple anchors per GT above an IoU threshold |
 | **Post-processing** | DIoU-NMS |
-| **COCO AP (sizes)** | 43.5 AP (65.7 AP$_{50}$) at 608 px |
+| **COCO AP (sizes)** | 43.5 AP (65.7 AP<sub>50</sub>) at 608 px |
 | **Latency** | ~65 FPS on a Tesla V100 |
 | **Pre-training** | ImageNet |
 | **License** | Darknet |
@@ -103,7 +103,7 @@ model since inherit.
 ## Scaled-YOLOv4 and YOLOR (Academia Sinica)
 
 **Scaled-YOLOv4** (2020) applied CSP to the whole network and scaled it to P5, P6 and P7 variants.
-YOLOv4-large reached **55.5 AP (73.4 AP$_{50}$)** at 16 FPS on a V100, and YOLOv4-tiny 22.0 AP at 443 FPS
+YOLOv4-large reached **55.5 AP (73.4 AP<sub>50</sub>)** at 16 FPS on a V100, and YOLOv4-tiny 22.0 AP at 443 FPS
 on an RTX 2080 Ti. **YOLOR** (2021) added "implicit knowledge": learned vectors added or multiplied into
 features, shared across tasks. YOLOR-CSP-X reached 53.0 / 52.7 AP (test/val). Both fed into YOLOv7.
 

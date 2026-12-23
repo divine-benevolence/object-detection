@@ -161,7 +161,7 @@ head expects.
 |---|---|---|---|
 | **P3–P7** | 5 | RetinaNet, FCOS, ATSS | Coverage of very large objects at 800–1333 px inputs |
 | **P3–P5** | 3 | YOLOv3 → YOLO26, RT-DETR family | The real-time default at 640 |
-| **P2–P5** | 4 | `yolo26-p2.yaml`, aerial/small-object models | +25,600 candidates at 640; better AP$_S$, slower head and NMS |
+| **P2–P5** | 4 | `yolo26-p2.yaml`, aerial/small-object models | +25,600 candidates at 640; better AP<sub>S</sub>, slower head and NMS |
 | **P3–P6** | 4 | `-p6` YOLOs at 1280 | Large inputs, large objects |
 | **P3 + P5 only** | 2 | YOLO27-N/S *(preliminary)* | Drops the middle scale in compact models; "fixed scaling on the fused features keeps the two scales balanced" |
 

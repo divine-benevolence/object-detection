@@ -969,3 +969,6 @@ details.check[open] { padding-bottom: .85rem; }
   body { background: #fff; color: #000; }
   .page { padding-top: 0; margin: 0 !important; }
 }
+
+/* the hidden copy of a formula for screen readers must not widen the page */
+mjx-assistive-mml { max-width: 1px; }
