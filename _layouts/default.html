@@ -235,6 +235,7 @@
     {%- endif %}
 
     <footer class="colophon">
+      {% include feedback.html %}
       <p><strong>{{ site.title }}</strong> · Edition of {{ site.edition }} · <a href="https://github.com/divine-benevolence/object-detection" rel="noopener">GitHub</a> · <a href="{{ '/llms.txt' | relative_url }}">llms.txt</a> · <a href="{{ '/assets/data/detectors.json' | relative_url }}">detectors.json</a> · <a href="{{ '/labs.html' | relative_url }}">all labs</a> · companions: <a href="https://divine-benevolence.github.io/quantization/" rel="noopener">Quantization ↗</a> <a href="https://divine-benevolence.github.io/language-modelling/" rel="noopener">Language Modelling ↗</a></p>
       <p>Set in Space Grotesk, Newsreader, IBM Plex Sans &amp; IBM Plex Mono. Every number carries a source or the code that computed it; every lab is a pure function with a test; simulated figures say so. Corrections welcome as issues or pull requests.</p>
     </footer>
