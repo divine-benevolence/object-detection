@@ -40,12 +40,12 @@ dataset in one table, see [Appendix D](./appendix_d_datasets.md).
 | **COCO 2017** | 118k train / 5k val / 41k test | 80 | ~860k train | *The* benchmark; AP@[.5:.95]; masks; crowd regions | Comparing with the literature |
 | **Objects365** (v1 / v2) | ~600k / ~2M | 365 | ~10M / ~30M | The pre-training set behind YOLO26, LW-DETR, RF-DETR, D-FINE-O365, DINO | Pre-training a detector backbone + head |
 | **Open Images V7** | ~1.9M with boxes | 600 boxable | ~16M | Scale, hierarchy, group-of boxes | Broad-coverage pre-training; hierarchical labels |
-| **LVIS v1** | ~164k (COCO images) | 1,203 | ~1.3M (masks) | Long tail; federated evaluation; AP<sub>r</sub> | Open-vocabulary and long-tail research |
+| **LVIS v1** | ~164k (COCO images) | 1,203 | ~1.5M (masks; 1.27M in train) | Long tail; federated evaluation; AP<sub>r</sub> | Open-vocabulary and long-tail research |
 | **CrowdHuman** | 15k train | 1 (+ visible/full/head) | ~470k humans, ~22.6/image | Crowds and occlusion | Pedestrian detection, NMS research |
 | **WIDER FACE** | 32k | 1 | ~394k faces | Extreme scale range | Face detection |
 | **DOTA v1.0 / v2.0** | 2.8k / 11k aerial | 15 / 18 | 188k / 1.8M oriented | Oriented boxes, tiny objects, huge images | OBB and aerial (Ch 43) |
 | **VisDrone-DET** | 10k | 10 | dense, tiny | Drone imagery | Small objects (Ch 41) |
-| **SKU-110K** | 11.7k | 1 | ~1.7M, ~147/image | Extreme density | Retail shelves; query-count limits |
+| **SKU-110K** | 11.8k | 1 | ~1.7M, ~147/image | Extreme density | Retail shelves; query-count limits |
 | **KITTI / BDD100K / nuImages** | 7.5k / 100k / 93k | 3–10 | — | Driving | Automotive |
 | **xView** | ~1k satellite scenes | 60 | > 1M | Satellite, 0.3 m GSD | Remote sensing |
 | **RF100 / RF100-VL** | 100 datasets | varied | varied | Transfer across domains; fine-tuning benchmark | Testing whether a model *fine-tunes* well, not just whether it scores well on COCO |

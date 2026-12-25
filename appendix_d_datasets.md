@@ -22,7 +22,7 @@ licence column summarises the common understanding; read the dataset's own terms
 | **COCO 2017** | 118k train, 5k val, ≈ 41k test | 80 | ≈ 860k (train) | AP50:95, crowd regions, area ranges | Annotations CC BY 4.0; images under Flickr terms | The standard benchmark |
 | **Objects365** | ≈ 1.7–2M | 365 | ≈ 30M | Pre-training for YOLO26, DETRs | Research terms; check | Pre-training |
 | **Open Images V7** | ≈ 1.9M (boxed subset) | 600 boxable | ≈ 16M | Hierarchy, group-of boxes, verified negatives | Annotations CC BY 4.0; images CC BY 2.0 (per image) | Large-scale, permissive-ish data |
-| **LVIS v1** | ≈ 164k (COCO images) | 1,203 | ≈ 2M masks | Long tail, federated labels | CC BY 4.0 annotations | Long-tail evaluation |
+| **LVIS v1** | ≈ 164k (COCO images) | 1,203 | ≈ 1.5M masks (train + val) | Long tail, federated labels | CC BY 4.0 annotations | Long-tail evaluation |
 | **V3Det** | ≈ 245k | ≈ 13,000 | ≈ 1.7M | Vast vocabulary | Research; check | Large-vocabulary detection |
 | **COCO8 / COCO128** | 8 / 128 | 80 | — | Ultralytics smoke-test subsets of COCO train | As COCO | Pipeline tests only |
 
